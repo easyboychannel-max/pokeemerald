@@ -1887,3 +1887,63 @@ u16 CountBattledRematchTeams(u16 trainerId)
 
     return i;
 }
+
+#include "constants/moves.h"
+#include "constants/opponents.h"
+#include "pokemon_storage_system.h"
+
+// The rescue runs before the player can catch or store anything.
+void ZapAlly(void)
+{
+    u8 special = Random() & 31;
+    if (VarGet(VAR_UNUSED_0x404E) != 5 || CalculatePlayerPartyCount())
+        return;
+    CreateMonWithNature(&gPlayerParty[0], SPECIES_ZERAORA, 5, 31, NATURE_ADAMANT);
+    SetMonData(&gPlayerParty[0], MON_DATA_SPATK_IV, &special);
+    SetMonMoveSlot(&gPlayerParty[0], MOVE_QUICK_ATTACK, 0);
+    SetMonMoveSlot(&gPlayerParty[0], MOVE_LEER, 1);
+    SetMonMoveSlot(&gPlayerParty[0], MOVE_THUNDER_SHOCK, 2);
+    SetMonMoveSlot(&gPlayerParty[0], MOVE_SCRATCH, 3);
+    CalculateMonStats(&gPlayerParty[0]);
+    CalculatePlayerPartyCount();
+}
+
+static void ZapAfterBattle(void)
+{
+    Overworld_ClearSavedMusic();
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+void ZapDuel(void)
+{
+    static const u8 lost[] = _("Come hai fatto?!");
+    static const u8 leader[] = _("Mi hai sorpresa, davvero!");
+    u16 stage = VarGet(VAR_UNUSED_0x404E);
+    InitTrainerBattleVariables();
+    gTrainerBattleOpponent_A = stage == 6 ? TRAINER_NEMORIS_1 :
+                               stage == 7 ? TRAINER_NEMORIS_2 : TRAINER_DAFNE;
+    sTrainerADefeatSpeech = (u8 *)(stage == 3 ? leader : lost);
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER;
+    if (stage == 3)
+        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    gMain.savedCallback = ZapAfterBattle;
+    DoTrainerBattle();
+    ScriptContext_Stop();
+}
+
+void ZapGift(void)
+{
+    struct Pokemon mon;
+    u32 pid, ot = T1_READ_32(gSaveBlock2Ptr->playerTrainerId);
+    if (!FlagGet(FLAG_BADGE01_GET) || FlagGet(FLAG_UNUSED_0x025) || CalculatePlayerPartyCount() >= PARTY_SIZE)
+        return;
+    do
+    {
+        u16 lo = Random();
+        u16 hi = lo ^ ot ^ (ot >> 16) ^ (Random() & 7);
+        pid = ((u32)hi << 16) | lo;
+    } while (GetNatureFromPersonality(pid) != NATURE_JOLLY);
+    CreateMon(&mon, SPECIES_GIBLE, 15, USE_RANDOM_IVS, TRUE, pid, OT_ID_PLAYER_ID, 0);
+    GiveMonToPlayer(&mon);
+    FlagSet(FLAG_UNUSED_0x025);
+}

@@ -1553,7 +1553,12 @@ static void StartGameAtMap(bool8 preview)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     }
     else
-        gFieldCallback = ExecuteTruckSequence;
+    {
+        SetWarpDestination(MAP_GROUP(MAP_VELMORA_WOODS), MAP_NUM(MAP_VELMORA_WOODS), WARP_ID_NONE, 12, 14);
+        WarpIntoMap();
+        VarSet(VAR_UNUSED_0x404E, 4);
+        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+    }
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();

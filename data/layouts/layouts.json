@@ -4440,6 +4440,46 @@
       "secondary_tileset": "gTileset_VelmoraGym",
       "border_filepath": "data/layouts/VelmoraGymArena/border.bin",
       "blockdata_filepath": "data/layouts/VelmoraGymArena/map.bin"
+    },
+    {
+      "id": "LAYOUT_VELMORA_WOODS",
+      "name": "VelmoraWoods_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/VelmoraWoods/border.bin",
+      "blockdata_filepath": "data/layouts/VelmoraWoods/map.bin"
+    },
+    {
+      "id": "LAYOUT_ZAP_ROUTE1",
+      "name": "ZapRoute1_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/ZapRoute1/border.bin",
+      "blockdata_filepath": "data/layouts/ZapRoute1/map.bin"
+    },
+    {
+      "id": "LAYOUT_ZAP_ROUTE2",
+      "name": "ZapRoute2_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/ZapRoute2/border.bin",
+      "blockdata_filepath": "data/layouts/ZapRoute2/map.bin"
+    },
+    {
+      "id": "LAYOUT_VELMORA_VOLCANO",
+      "name": "VelmoraVolcano_Layout",
+      "width": 24,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/VelmoraVolcano/border.bin",
+      "blockdata_filepath": "data/layouts/VelmoraVolcano/map.bin"
     }
   ]
 }

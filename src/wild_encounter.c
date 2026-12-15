@@ -551,6 +551,7 @@ static bool8 AreLegendariesInSootopolisPreventingEncounters(void)
 
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
 {
+    if (VarGet(VAR_UNUSED_0x404E) >= 4) return FALSE;
     u16 headerId;
     struct Roamer *roamer;
 

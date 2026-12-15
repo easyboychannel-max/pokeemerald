@@ -3126,6 +3126,9 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     else
         type = typeOverride & DYNAMIC_TYPE_MASK;
 
+    if (attacker->ability == ABILITY_SUPERPLASMA && type == TYPE_ELECTRIC)
+        gBattleMovePower = gBattleMovePower * 110 / 100;
+
     attack = attacker->attack;
     defense = defender->defense;
     spAttack = attacker->spAttack;

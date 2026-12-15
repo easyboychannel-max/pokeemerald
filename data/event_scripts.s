@@ -1063,3 +1063,11 @@ Common_EventScript_LegendaryFlewAway::
 	.include "data/maps/VelmoraGymElevator/scripts.inc"
 
 	.include "data/maps/VelmoraGymArena/scripts.inc"
+
+	.include "data/maps/VelmoraWoods/scripts.inc"
+
+	.include "data/maps/ZapRoute1/scripts.inc"
+
+	.include "data/maps/ZapRoute2/scripts.inc"
+
+	.include "data/maps/VelmoraVolcano/scripts.inc"

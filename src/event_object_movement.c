@@ -1924,7 +1924,7 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
     if (graphicsId == OBJ_EVENT_GFX_BRENDAN_NORMAL || graphicsId == OBJ_EVENT_GFX_MAY_NORMAL)
     {
         u16 stage = VarGet(VAR_UNUSED_0x404E);
-        if (stage && stage <= 3)
+        if (stage && stage <= 7)
         {
             if (graphicsId == OBJ_EVENT_GFX_MAY_NORMAL)
                 return stage == 3 ? &sZapLook11 : &sZapLook10;

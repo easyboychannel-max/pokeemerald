@@ -540,3 +540,6 @@ gSpecials::
 	def_special RemoveRecordsWindow
 	def_special CloseDeptStoreElevatorWindow
 	def_special TrySetBattleTowerLinkType
+	def_special ZapAlly
+	def_special ZapDuel, waitstate=1
+	def_special ZapGift

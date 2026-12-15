@@ -117,7 +117,11 @@
     "DewfordTown_House2",
     "VelmoraGymReception",
     "VelmoraGymElevator",
-    "VelmoraGymArena"
+    "VelmoraGymArena",
+    "VelmoraWoods",
+    "ZapRoute1",
+    "ZapRoute2",
+    "VelmoraVolcano"
   ],
   "gMapGroup_IndoorLavaridge": [
     "LavaridgeTown_HerbShop",

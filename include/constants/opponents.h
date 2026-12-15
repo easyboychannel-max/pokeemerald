@@ -861,7 +861,10 @@
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT                      855
+#define TRAINER_NEMORIS_1 855
+#define TRAINER_NEMORIS_2 856
+#define TRAINER_DAFNE 857
+#define TRAINERS_COUNT                      858
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

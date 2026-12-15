@@ -7566,29 +7566,106 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .noFlip = FALSE,
     },
 
-    [SPECIES_OLD_UNOWN_B] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_ZERAORA] = {
+        .baseHP = 88, .baseAttack = 112, .baseDefense = 75,
+        .baseSpeed = 143, .baseSpAttack = 102, .baseSpDefense = 80,
+        .types = {TYPE_ELECTRIC, TYPE_ELECTRIC}, .abilities = {ABILITY_SUPERPLASMA, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = MON_GENDERLESS, .friendship = 255, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_C] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_INKAY] = {
+        .baseHP = 53, .baseAttack = 54, .baseDefense = 53,
+        .baseSpeed = 45, .baseSpAttack = 37, .baseSpDefense = 46,
+        .types = {TYPE_DARK, TYPE_PSYCHIC}, .abilities = {ABILITY_SUCTION_CUPS, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_D] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_FLABEBE] = {
+        .baseHP = 44, .baseAttack = 38, .baseDefense = 39,
+        .baseSpeed = 42, .baseSpAttack = 61, .baseSpDefense = 79,
+        .types = {TYPE_MYSTERY, TYPE_MYSTERY}, .abilities = {ABILITY_NONE, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 254, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_E] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_HIPPOWDON] = {
+        .baseHP = 108, .baseAttack = 112, .baseDefense = 118,
+        .baseSpeed = 47, .baseSpAttack = 68, .baseSpDefense = 72,
+        .types = {TYPE_GROUND, TYPE_GROUND}, .abilities = {ABILITY_SAND_STREAM, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_F] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_GARCHOMP] = {
+        .baseHP = 108, .baseAttack = 130, .baseDefense = 95,
+        .baseSpeed = 102, .baseSpAttack = 80, .baseSpDefense = 85,
+        .types = {TYPE_DRAGON, TYPE_GROUND}, .abilities = {ABILITY_SAND_VEIL, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_G] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_ROOKIDEE] = {
+        .baseHP = 38, .baseAttack = 47, .baseDefense = 35,
+        .baseSpeed = 57, .baseSpAttack = 33, .baseSpDefense = 35,
+        .types = {TYPE_FLYING, TYPE_FLYING}, .abilities = {ABILITY_KEEN_EYE, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_H] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_SHINX] = {
+        .baseHP = 45, .baseAttack = 65, .baseDefense = 34,
+        .baseSpeed = 45, .baseSpAttack = 40, .baseSpDefense = 34,
+        .types = {TYPE_ELECTRIC, TYPE_ELECTRIC}, .abilities = {ABILITY_INTIMIDATE, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_I] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_RIOLU] = {
+        .baseHP = 40, .baseAttack = 70, .baseDefense = 40,
+        .baseSpeed = 60, .baseSpAttack = 35, .baseSpDefense = 40,
+        .types = {TYPE_FIGHTING, TYPE_FIGHTING}, .abilities = {ABILITY_INNER_FOCUS, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
     [SPECIES_OLD_UNOWN_J] = OLD_UNOWN_SPECIES_INFO,
 
-    [SPECIES_OLD_UNOWN_K] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_ROCKRUFF] = {
+        .baseHP = 45, .baseAttack = 65, .baseDefense = 40,
+        .baseSpeed = 60, .baseSpAttack = 30, .baseSpDefense = 40,
+        .types = {TYPE_ROCK, TYPE_ROCK}, .abilities = {ABILITY_KEEN_EYE, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_L] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_PANCHAM] = {
+        .baseHP = 67, .baseAttack = 82, .baseDefense = 62,
+        .baseSpeed = 43, .baseSpAttack = 46, .baseSpDefense = 48,
+        .types = {TYPE_FIGHTING, TYPE_FIGHTING}, .abilities = {ABILITY_HYPER_CUTTER, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_M] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_GIBLE] = {
+        .baseHP = 58, .baseAttack = 70, .baseDefense = 45,
+        .baseSpeed = 42, .baseSpAttack = 40, .baseSpDefense = 45,
+        .types = {TYPE_DRAGON, TYPE_GROUND}, .abilities = {ABILITY_SAND_VEIL, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
     [SPECIES_OLD_UNOWN_N] = OLD_UNOWN_SPECIES_INFO,
 

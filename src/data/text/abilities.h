@@ -41,7 +41,7 @@ static const u8 sInnerFocusDescription[] = _("Prevents flinching.");
 static const u8 sMagmaArmorDescription[] = _("Prevents freezing.");
 static const u8 sWaterVeilDescription[] = _("Prevents burns.");
 static const u8 sMagnetPullDescription[] = _("Traps STEEL-type POKéMON.");
-static const u8 sSoundproofDescription[] = _("Avoids sound-based moves.");
+static const u8 sSoundproofDescription[] = _("Elettro +10% e forte su Terra.");
 static const u8 sRainDishDescription[] = _("Slight HP recovery in rain.");
 static const u8 sSandStreamDescription[] = _("Summons a sandstorm.");
 static const u8 sPressureDescription[] = _("Raises foe's PP usage.");
@@ -155,7 +155,7 @@ const u8 gAbilityNames[ABILITIES_COUNT][ABILITY_NAME_LENGTH + 1] =
     [ABILITY_WHITE_SMOKE] = _("WHITE SMOKE"),
     [ABILITY_PURE_POWER] = _("PURE POWER"),
     [ABILITY_SHELL_ARMOR] = _("SHELL ARMOR"),
-    [ABILITY_CACOPHONY] = _("CACOPHONY"),
+    [ABILITY_CACOPHONY] = _("Superplasma"),
     [ABILITY_AIR_LOCK] = _("AIR LOCK"),
 };
 

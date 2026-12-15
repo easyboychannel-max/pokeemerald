@@ -3445,42 +3445,74 @@ static const u16 sCelebiLevelUpLearnset[] = {
 };
 
 static const u16 sSpecies252LevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_SCRATCH),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 3, MOVE_THUNDER_SHOCK),
+    LEVEL_UP_MOVE( 5, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE(11, MOVE_SPARK),
     LEVEL_UP_END
 };
 
 static const u16 sSpecies253LevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_PECK),
+    LEVEL_UP_MOVE( 3, MOVE_REFLECT),
+    LEVEL_UP_MOVE( 5, MOVE_CONSTRICT),
+    LEVEL_UP_MOVE(11, MOVE_CONFUSION),
     LEVEL_UP_END
 };
 
 static const u16 sSpecies254LevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 3, MOVE_VINE_WHIP),
+    LEVEL_UP_MOVE( 5, MOVE_SWEET_SCENT),
+    LEVEL_UP_MOVE(11, MOVE_MAGICAL_LEAF),
     LEVEL_UP_END
 };
 
 static const u16 sSpecies255LevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
+    LEVEL_UP_MOVE( 3, MOVE_BITE),
+    LEVEL_UP_MOVE( 5, MOVE_YAWN),
+    LEVEL_UP_MOVE(11, MOVE_DIG),
     LEVEL_UP_END
 };
 
 static const u16 sSpecies256LevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
+    LEVEL_UP_MOVE( 3, MOVE_MUD_SLAP),
+    LEVEL_UP_MOVE( 5, MOVE_TWISTER),
+    LEVEL_UP_MOVE(11, MOVE_DRAGON_CLAW),
     LEVEL_UP_END
 };
 
 static const u16 sSpecies257LevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_PECK),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 3, MOVE_FURY_ATTACK),
+    LEVEL_UP_MOVE( 5, MOVE_PURSUIT),
+    LEVEL_UP_MOVE(11, MOVE_WING_ATTACK),
     LEVEL_UP_END
 };
 
 static const u16 sSpecies258LevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 3, MOVE_THUNDER_SHOCK),
+    LEVEL_UP_MOVE( 5, MOVE_BITE),
+    LEVEL_UP_MOVE(11, MOVE_SPARK),
     LEVEL_UP_END
 };
 
 static const u16 sSpecies259LevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE( 1, MOVE_ENDURE),
+    LEVEL_UP_MOVE( 3, MOVE_COUNTER),
+    LEVEL_UP_MOVE( 5, MOVE_METAL_CLAW),
+    LEVEL_UP_MOVE(11, MOVE_BRICK_BREAK),
     LEVEL_UP_END
 };
 
@@ -3491,16 +3523,28 @@ static const u16 sSpecies260LevelUpLearnset[] = {
 
 static const u16 sSpecies261LevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 3, MOVE_SAND_ATTACK),
+    LEVEL_UP_MOVE( 5, MOVE_BITE),
+    LEVEL_UP_MOVE(11, MOVE_ROCK_THROW),
     LEVEL_UP_END
 };
 
 static const u16 sSpecies262LevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 3, MOVE_ARM_THRUST),
+    LEVEL_UP_MOVE( 5, MOVE_KARATE_CHOP),
+    LEVEL_UP_MOVE(11, MOVE_VITAL_THROW),
     LEVEL_UP_END
 };
 
 static const u16 sSpecies263LevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_SAND_ATTACK),
+    LEVEL_UP_MOVE( 3, MOVE_MUD_SLAP),
+    LEVEL_UP_MOVE( 5, MOVE_TWISTER),
+    LEVEL_UP_MOVE(11, MOVE_DIG),
     LEVEL_UP_END
 };
 

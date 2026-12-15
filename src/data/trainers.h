@@ -1,4 +1,25 @@
 const struct Trainer gTrainers[] = {
+    [TRAINER_DAFNE] = {
+        .trainerClass = TRAINER_CLASS_LEADER,
+        .trainerPic = TRAINER_PIC_COOLTRAINER_F,
+        .trainerName = _("Dafne"),
+        .doubleBattle = TRUE,
+        .party = NO_ITEM_DEFAULT_MOVES(sZapTeam2),
+    },
+    [TRAINER_NEMORIS_2] = {
+        .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
+        .trainerPic = TRAINER_PIC_AQUA_GRUNT_F,
+        .trainerName = _("Recluta"),
+        .doubleBattle = FALSE,
+        .party = NO_ITEM_DEFAULT_MOVES(sZapTeam1),
+    },
+    [TRAINER_NEMORIS_1] = {
+        .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
+        .trainerPic = TRAINER_PIC_AQUA_GRUNT_M,
+        .trainerName = _("Recluta"),
+        .doubleBattle = FALSE,
+        .party = NO_ITEM_DEFAULT_MOVES(sZapTeam0),
+    },
     [TRAINER_NONE] =
     {
         .partyFlags = 0,

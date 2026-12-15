@@ -12434,3 +12434,18 @@ static const struct TrainerMonNoItemDefaultMoves sParty_MayLinkPlaceholder[] = {
     .species = SPECIES_KYOGRE,
     }
 };
+
+static const struct TrainerMonNoItemDefaultMoves sZapTeam0[] = {
+    { .lvl = 5, .species = SPECIES_TREECKO },
+    { .lvl = 5, .species = SPECIES_INKAY },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sZapTeam1[] = {
+    { .lvl = 6, .species = SPECIES_FLABEBE },
+    { .lvl = 7, .species = SPECIES_BEEDRILL },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sZapTeam2[] = {
+    { .lvl = 14, .species = SPECIES_HIPPOWDON },
+    { .lvl = 16, .species = SPECIES_GARCHOMP },
+};
