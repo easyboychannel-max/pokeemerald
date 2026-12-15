@@ -33,9 +33,17 @@ class GymTest(unittest.TestCase):
                 self.assertEqual((door["x"], door["y"]), (w // 2, h - 1))
                 for y in range(h // 2, h):
                     self.assertEqual(tiles[y*w + w//2] & 0xC00, 0)
-                self.assertEqual(door["dest_map"], town["id"])
-                target = town["warp_events"][int(door["dest_warp_id"])]
-                self.assertEqual((target["x"], target["y"]), (8, 17))
+                destination = {"Reception": "DewfordTown", "Elevator": "VelmoraGymReception", "Arena": "VelmoraGymElevator"}[room]
+                target_map = read_json(f"data/maps/{destination}/map.json")
+                self.assertEqual(door["dest_map"], target_map["id"])
+                target = target_map["warp_events"][int(door["dest_warp_id"])]
+                if room == "Reception":
+                    self.assertEqual((target["x"], target["y"]), (8, 17))
+                    self.assertEqual(target["dest_map"], data["id"])
+                else:
+                    npc = target_map["object_events"][0]
+                    self.assertEqual((target["x"], target["y"]), (npc["x"], npc["y"] + 1))
+
 
 
 if __name__ == "__main__":
