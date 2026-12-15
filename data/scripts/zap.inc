@@ -5,6 +5,8 @@ Zap_Dafne::
 	goto_if_ne VAR_UNUSED_0x404E, 1, Zap_DafneAgain
 	msgbox Zap_DafneTalk, MSGBOX_DEFAULT
 	setvar VAR_UNUSED_0x404E, 2
+	msgbox Zap_ReturnHome, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, Zap_WalkHome
 	release
 	end
 
@@ -47,3 +49,11 @@ Zap_DianaTalk:
 	.string "Diana: {PLAYER}! Finalmente!\pHai venticinque anni e mi fai\npreoccupare come a cinque!\p{PLAYER}: Anche io sono felice\ndi vederti, sorellona.\pDiana: Ma quello è... Zeraora?!\nRaccontami tutto!\pHai rischiato la vita per lui...\p{PLAYER}: Non potevo lasciarlo lì.\pDiana: La mamma sarebbe stata\norgogliosa di te.\pUn legame così forte, nato\nspontaneamente...\pAspettami qui. Ho avuto un'idea!\pQualche ora dopo...\pDiana: Ho preso ispirazione dal\ntuo nuovo amico. Che ne dici?\pHai ricevuto il Completo ZAP\ne le Scarpe da Corsa!\pDiana: Tieni premuto B per correre.\nQui avrai sempre una casa.$"
 Zap_Home:
 	.string "Diana: Come sta il tuo compagno?\nTorna quando vuoi, {PLAYER}!$"
+
+Zap_ReturnHome:
+	.string "Vuoi tornare a casa da Diana?$"
+Zap_WalkHome:
+	closemessage
+	warpsilent MAP_DEWFORD_TOWN_HOUSE1, 6, 4
+	waitstate
+	end
