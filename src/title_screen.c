@@ -567,8 +567,15 @@ static void VBlankCB(void)
     SetGpuReg(REG_OFFSET_BG1VOFS, gBattle_BG1_Y);
 }
 
+#include "naming_screen.h"
+#include "overworld.h"
+#include "zap_screens.h"
 void CB2_InitTitleScreen(void)
 {
+    ZapCanvas(sZapTitle);
+    PlayBGM(MUS_TITLE);
+    SetMainCallback2(ZapTitleInput);
+    return;
     switch (gMain.state)
     {
     default:

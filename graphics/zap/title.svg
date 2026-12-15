@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160">
+<defs>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff47f"/><stop offset=".5" stop-color="#ffce00"/><stop offset="1" stop-color="#ff8400"/></linearGradient>
+<radialGradient id="sky"><stop stop-color="#1472e2"/><stop offset=".65" stop-color="#082465"/><stop offset="1" stop-color="#020822"/></radialGradient>
+<g id="half">
+<path fill="#202341" stroke="#1bdcff" d="M120 159L0 126 36 119 0 78 35 89 21 0 113 82 120 117"/>
+<path fill="url(#sun)" d="M120 131L60 99 54 87 27 0 96 71 107 87 54 48 84 89 33 67 72 106 18 82 32 102 0 89 38 124 17 128 58 154 42 134 99 152 77 132 102 133 65 93Z"/>
+<path fill="#189bf2" d="M4 61L39 84 22 82 61 113 0 81 20 85Z"/>
+<path fill="#62edff" d="M5 63L31 81 18 79 48 102 6 79 24 85Z"/>
+<path fill="#050a23" d="M57 94L112 129 78 129Z"/>
+<path fill="white" d="M68 106L104 126 82 125Z"/>
+<path fill="#03caff" d="M78 112L97 123 94 126 84 125Z"/>
+<path fill="white" d="M85 114L89 117 89 124 86 122Z"/>
+<path fill="#ffce00" d="M109 124L87 102 79 86 100 90Z"/>
+<path id="arc" fill="none" stroke="#008cff" stroke-width="5" d="M-1 0L10 15 13 12 23 25M-2 43L9 51 9 56 24 60M-2 106L9 111 13 124 24 124 37 145 43 144 54 162"/>
+<use href="#arc" stroke="#fff" style="stroke:#fff;stroke-width:1"/>
+<path fill="none" stroke="#ddffff" stroke-width="1.6" d="M-1 0L10 15 13 12 23 25M-2 43L9 51 9 56 24 60M-2 106L9 111 13 124 24 124 37 145 43 144 54 162"/>
+</g></defs>
+<rect width="240" height="160" fill="url(#sky)"/>
+<use href="#half"/><use href="#half" transform="translate(240 0) scale(-1 1)"/>
+<path fill="#0eeaff" d="M105 81H135L120 128Z"/><path fill="#0786db" d="M105 81H135L120 109Z"/>
+<path fill="#fff" d="M115 134H125L120 137Z"/>
+<g text-anchor="middle" font-family="DejaVu Sans" font-weight="bold">
+<text x="120" y="24" font-size="24" stroke="#044492" stroke-width="5" fill="#ffda16" style="paint-order:stroke">POKÉMON</text>
+<text x="120" y="24" font-size="24" fill="#ffda16">POKÉMON</text>
+<rect x="81" y="27" width="78" height="12" rx="4" fill="#05122e"/>
+<text x="120" y="36" font-size="9" letter-spacing="2" fill="#fff">VERSIONE</text>
+<g transform="translate(119 71) skewX(-17) scale(1.33 1)">
+<text font-size="42" stroke="#039eee" stroke-width="7">ZAP</text>
+<text font-size="42" stroke="#070d24" stroke-width="5">ZAP</text>
+<text font-size="42" fill="url(#sun)">ZAP</text></g>
+<path fill="#020c30" stroke="#12bbff" d="M49 73H191L183 86H57Z"/>
+<text x="120" y="83" font-size="10" font-style="italic" fill="white">LEAGUE OF CHAOS</text>
+<path fill="#040b24" d="M61 140H179L170 154H70Z"/>
+<text x="120" y="151" fill="white" font-size="11" letter-spacing="1">PREMI START</text>
+<text x="215" y="157" fill="white" font-size="7">ALPHA 0.1</text>
+</g></svg>
