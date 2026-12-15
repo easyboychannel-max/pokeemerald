@@ -304,6 +304,9 @@ const union AnimCmd *const gAnims_MonPic[MAX_MON_PIC_FRAMES] =
 
 #include "data/pokemon_graphics/unused_anims.h"
 #include "data/pokemon_graphics/front_pic_coordinates.h"
+static const u32 sZapfront[] = INCBIN_U32("graphics/zap/front.bin");
+static const u32 sZapback[] = INCBIN_U32("graphics/zap/back.bin");
+static const u32 sZapcolors[] = INCBIN_U32("graphics/zap/colors.bin");
 #include "data/pokemon_graphics/still_front_pic_table.h"
 #include "data/pokemon_graphics/back_pic_coordinates.h"
 

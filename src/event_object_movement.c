@@ -479,6 +479,19 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/zap_looks.h"
 
+static const u16 sZapFieldPalette[] = INCBIN_U16("graphics/zap/fieldpal.bin");
+static const u8 sZapFieldSprite[] ALIGNED(4) = INCBIN_U8("graphics/zap/walk.bin");
+static const struct SpriteFrameImage sZapFieldFrames[] = {
+    [0 ... 8] = {sZapFieldSprite, 128},
+};
+static const struct ObjectEventGraphicsInfo sZapFieldInfo = {
+    .tileTag = TAG_NONE, .paletteTag = 0x1126, .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128, .width = 16, .height = 16, .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S, .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x16, .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Standard, .images = sZapFieldFrames, .affineAnims = gDummySpriteAffineAnimTable,
+};
+
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
@@ -520,6 +533,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 #else
     {sZapPal0, 0x1124},
     {sZapPal1, 0x1125},
+    {sZapFieldPalette, 0x1126},
     {}, // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.
         // If it's looking for a tag that isn't in this table, the game locks in an infinite loop.
 #endif
@@ -1920,6 +1934,9 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
 
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
+
+    if (graphicsId == OBJ_EVENT_GFX_ZIGZAGOON_2 && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_VELMORA_WOODS) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_VELMORA_WOODS))
+        return &sZapFieldInfo;
 
     if (graphicsId == OBJ_EVENT_GFX_BRENDAN_NORMAL || graphicsId == OBJ_EVENT_GFX_MAY_NORMAL)
     {

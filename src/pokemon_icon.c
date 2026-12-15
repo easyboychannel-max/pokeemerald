@@ -1,4 +1,5 @@
 #include "global.h"
+static const u8 sZapIcon[] ALIGNED(4) = INCBIN_U8("graphics/zap/icon.bin");
 #include "graphics.h"
 #include "mail.h"
 #include "palette.h"
@@ -275,7 +276,7 @@ const u8 *const gMonIconTable[] =
     [SPECIES_LUGIA] = gMonIcon_Lugia,
     [SPECIES_HO_OH] = gMonIcon_HoOh,
     [SPECIES_CELEBI] = gMonIcon_Celebi,
-    [SPECIES_OLD_UNOWN_B] = gMonIcon_QuestionMark,
+    [SPECIES_ZERAORA] = sZapIcon,
     [SPECIES_OLD_UNOWN_C] = gMonIcon_QuestionMark,
     [SPECIES_OLD_UNOWN_D] = gMonIcon_QuestionMark,
     [SPECIES_OLD_UNOWN_E] = gMonIcon_QuestionMark,
