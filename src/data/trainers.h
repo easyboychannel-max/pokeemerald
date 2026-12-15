@@ -1,4 +1,34 @@
 const struct Trainer gTrainers[] = {
+    [TRAINER_ZAP_4] = {
+        .trainerClass = TRAINER_CLASS_YOUNGSTER,
+        .trainerPic = TRAINER_PIC_YOUNGSTER,
+        .trainerName = _("Leo"),
+        .party = NO_ITEM_DEFAULT_MOVES(sZapRouteTeam4),
+    },
+    [TRAINER_ZAP_3] = {
+        .trainerClass = TRAINER_CLASS_LASS,
+        .trainerPic = TRAINER_PIC_LASS,
+        .trainerName = _("Anna"),
+        .party = NO_ITEM_DEFAULT_MOVES(sZapRouteTeam3),
+    },
+    [TRAINER_ZAP_2] = {
+        .trainerClass = TRAINER_CLASS_HIKER,
+        .trainerPic = TRAINER_PIC_HIKER,
+        .trainerName = _("Milo"),
+        .party = NO_ITEM_DEFAULT_MOVES(sZapRouteTeam2),
+    },
+    [TRAINER_ZAP_1] = {
+        .trainerClass = TRAINER_CLASS_LASS,
+        .trainerPic = TRAINER_PIC_LASS,
+        .trainerName = _("Eva"),
+        .party = NO_ITEM_DEFAULT_MOVES(sZapRouteTeam1),
+    },
+    [TRAINER_ZAP_0] = {
+        .trainerClass = TRAINER_CLASS_YOUNGSTER,
+        .trainerPic = TRAINER_PIC_YOUNGSTER,
+        .trainerName = _("Luca"),
+        .party = NO_ITEM_DEFAULT_MOVES(sZapRouteTeam0),
+    },
     [TRAINER_DAFNE] = {
         .trainerClass = TRAINER_CLASS_LEADER,
         .trainerPic = TRAINER_PIC_COOLTRAINER_F,

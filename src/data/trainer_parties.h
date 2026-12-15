@@ -12449,3 +12449,27 @@ static const struct TrainerMonNoItemDefaultMoves sZapTeam2[] = {
     { .lvl = 14, .species = SPECIES_HIPPOWDON },
     { .lvl = 16, .species = SPECIES_GARCHOMP },
 };
+
+static const struct TrainerMonNoItemDefaultMoves sZapRouteTeam0[] = {
+    { .lvl = 4, .species = SPECIES_EEVEE },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sZapRouteTeam1[] = {
+    { .lvl = 5, .species = SPECIES_RALTS },
+    { .lvl = 5, .species = SPECIES_SHINX },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sZapRouteTeam2[] = {
+    { .lvl = 8, .species = SPECIES_GEODUDE },
+    { .lvl = 8, .species = SPECIES_NUMEL },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sZapRouteTeam3[] = {
+    { .lvl = 9, .species = SPECIES_INKAY },
+    { .lvl = 9, .species = SPECIES_GLIGAR },
+};
+
+static const struct TrainerMonNoItemDefaultMoves sZapRouteTeam4[] = {
+    { .lvl = 7, .species = SPECIES_ROCKRUFF },
+    { .lvl = 7, .species = SPECIES_PANCHAM },
+};

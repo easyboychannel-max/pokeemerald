@@ -864,7 +864,12 @@
 #define TRAINER_NEMORIS_1 855
 #define TRAINER_NEMORIS_2 856
 #define TRAINER_DAFNE 857
-#define TRAINERS_COUNT                      858
+#define TRAINER_ZAP_0 858
+#define TRAINER_ZAP_1 859
+#define TRAINER_ZAP_2 860
+#define TRAINER_ZAP_3 861
+#define TRAINER_ZAP_4 862
+#define TRAINERS_COUNT                      863
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

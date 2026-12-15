@@ -317,3 +317,8 @@ Zap_Space:
 	.string "Dafne: Ho un regalo per te.\nLibera un posto e torna qui!$"
 Zap_Pair:
 	.string "Dafne: Per la lotta in doppio\nservono due Pokémon in forma.$"
+
+Zap_TrainerDefeat:
+	.string "Bella lotta! Hai vinto tu.$"
+Zap_TrainerAfter:
+	.string "Buon viaggio! Ci vediamo a Velmora.$"
