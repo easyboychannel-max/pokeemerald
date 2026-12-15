@@ -1,4 +1,6 @@
 #include "global.h"
+#include "item.h"
+#include "constants/items.h"
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -1544,6 +1546,10 @@ static void StartGameAtMap(bool8 preview)
         SetWarpDestination(MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), WARP_ID_NONE, 7, 11);
         WarpIntoMap();
         VarSet(VAR_UNUSED_0x404E, 1);
+        // Preview inventory, not a story reward.
+        AddBagItem(ITEM_POTION, 2);
+        AddBagItem(ITEM_POKE_BALL, 5);
+        AddBagItem(ITEM_NUGGET, 1);
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     }
     else

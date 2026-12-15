@@ -557,8 +557,16 @@ void ResetBagScrollPositions(void)
     memset(gBagPosition.scrollPosition, 0, sizeof(gBagPosition.scrollPosition));
 }
 
+#include "constants/rgb.h"
+#include "zap_bag.h"
+
 void CB2_BagMenuFromStartMenu(void)
 {
+    if (VarGet(VAR_UNUSED_0x404E))
+    {
+        ZapOpenBag();
+        return;
+    }
     GoToBagMenu(ITEMMENULOCATION_FIELD, POCKETS_COUNT, CB2_ReturnToFieldWithOpenMenu);
 }
 
