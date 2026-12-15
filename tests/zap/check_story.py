@@ -20,6 +20,13 @@ class StoryTests(unittest.TestCase):
             body = src.split(f"sZapTeam{num}[] = {{")[1].split("};")[0]
             self.assertEqual(re.findall(r"lvl = (\d+), .species = SPECIES_(\w+)", body), team)
 
+    def test_rescue_experience(self):
+        commands = Path("src/battle_script_commands.c").read_text()
+        exp = commands.split("static void Cmd_getexp(void)\n{")[1].split("\n}")[0]
+        self.assertNotIn("VAR_UNUSED_0x404E", exp)
+        self.assertIn("FlagGet(FLAG_UNUSED_0x020)", exp)
+        self.assertIn("gSentPokesToOpponent", exp)
+
     def test_rescue(self):
         story = Path("data/scripts/zap.inc").read_text()
         self.assertEqual(story.count("special ZapAlly"), 1)
