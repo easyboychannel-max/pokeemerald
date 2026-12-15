@@ -332,7 +332,7 @@ static const s8 sCenterToCornerVecXs[8] ={-32, -16, -16, -32, -32};
 // 10 is ×1.0 TYPE_MUL_NORMAL
 // 05 is ×0.5 TYPE_MUL_NOT_EFFECTIVE
 // 00 is ×0.0 TYPE_MUL_NO_EFFECT
-const u8 gTypeEffectiveness[336] =
+const u8 gTypeEffectiveness[354] =
 {
     TYPE_NORMAL, TYPE_ROCK, TYPE_MUL_NOT_EFFECTIVE,
     TYPE_NORMAL, TYPE_STEEL, TYPE_MUL_NOT_EFFECTIVE,
@@ -465,7 +465,7 @@ const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1] =
     [TYPE_BUG] = _("BUG"),
     [TYPE_GHOST] = _("GHOST"),
     [TYPE_STEEL] = _("STEEL"),
-    [TYPE_MYSTERY] = _("Folletto"),
+    [TYPE_MYSTERY] = _("Foll."),
     [TYPE_FIRE] = _("FIRE"),
     [TYPE_WATER] = _("WATER"),
     [TYPE_GRASS] = _("GRASS"),

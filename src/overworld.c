@@ -1533,7 +1533,7 @@ static bool8 RunFieldCallback(void)
     return TRUE;
 }
 
-static void StartGameAtMap(bool8 preview)
+void CB2_NewGame(void)
 {
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -1543,39 +1543,15 @@ static void StartGameAtMap(bool8 preview)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (preview)
-    {
-        SetWarpDestination(MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), WARP_ID_NONE, 7, 11);
-        WarpIntoMap();
-        VarSet(VAR_UNUSED_0x404E, 1);
-        // Preview inventory, not a story reward.
-        AddBagItem(ITEM_POTION, 2);
-        AddBagItem(ITEM_POKE_BALL, 5);
-        AddBagItem(ITEM_NUGGET, 1);
-        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
-    }
-    else
-    {
-        SetWarpDestination(MAP_GROUP(MAP_VELMORA_WOODS), MAP_NUM(MAP_VELMORA_WOODS), WARP_ID_NONE, 12, 14);
-        WarpIntoMap();
-        VarSet(VAR_UNUSED_0x404E, 4);
-        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
-    }
+    SetWarpDestination(MAP_GROUP(MAP_VELMORA_WOODS), MAP_NUM(MAP_VELMORA_WOODS), WARP_ID_NONE, 12, 14);
+    WarpIntoMap();
+    VarSet(VAR_UNUSED_0x404E, 4);
+    gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();
     SetMainCallback1(CB1_Overworld);
     SetMainCallback2(CB2_Overworld);
-}
-
-void CB2_NewGame(void)
-{
-    StartGameAtMap(FALSE);
-}
-
-void CB2_ZapPreview(void)
-{
-    StartGameAtMap(TRUE);
 }
 
 void CB2_WhiteOut(void)
