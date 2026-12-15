@@ -3272,6 +3272,12 @@ static void Cmd_getexp(void)
     gBattlerFainted = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
     sentIn = gSentPokesToOpponent[(gBattlerFainted & 2) >> 1];
 
+    // Before joining, the ally stays level 5 through both rescue battles.
+    if (VarGet(VAR_UNUSED_0x404E) >= 6)
+        gBattleScripting.getexpState = 6;
+    else if (FlagGet(FLAG_UNUSED_0x020))
+        sentIn = (1u << gPlayerPartyCount) - 1;
+
     switch (gBattleScripting.getexpState)
     {
     case 0: // check if should receive exp at all

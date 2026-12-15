@@ -8979,3 +8979,52 @@ u8 MovementAction_Fly_Finish(struct ObjectEvent *objectEvent, struct Sprite *spr
 {
     return TRUE;
 }
+
+// A render-only companion. It never occupies an ObjectEvent or blocks a warp.
+// Remember the last tile traversed, even once the player stops walking.
+void ZapUpdateCompanion(void)
+{
+    static const struct SpritePalette pal = {sZapFieldPalette, 0x11C5};
+    static const struct SpriteTemplate tpl = {
+        .tileTag = TAG_NONE, .paletteTag = 0x11C5,
+        .oam = &gObjectEventBaseOam_16x16, .anims = sAnimTable_Standard,
+        .images = sZapFieldFrames, .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCallbackDummy,
+    };
+    static EWRAM_DATA u8 id = MAX_SPRITES;
+    struct Sprite *sprite, *player;
+    struct ObjectEvent *avatar;
+    int dx, dy;
+    if (!FlagGet(FLAG_UNUSED_0x020) || gPlayerAvatar.spriteId >= MAX_SPRITES
+        || gPlayerAvatar.objectEventId >= OBJECT_EVENTS_COUNT)
+        return;
+    avatar = &gObjectEvents[gPlayerAvatar.objectEventId];
+    player = &gSprites[gPlayerAvatar.spriteId];
+    if (!avatar->active || !player->inUse)
+        return;
+    if (id >= MAX_SPRITES || !gSprites[id].inUse || gSprites[id].template != &tpl)
+    {
+        if (IndexOfSpritePaletteTag(pal.tag) == 0xFF && LoadSpritePalette(&pal) == 0xFF)
+            return;
+        id = CreateSpriteAtEnd(&tpl, player->x, player->y + 22, player->subpriority);
+        if (id >= MAX_SPRITES)
+            return;
+        gSprites[id].data[1] = 1;
+    }
+    sprite = &gSprites[id];
+    dx = avatar->previousCoords.x - avatar->currentCoords.x;
+    dy = avatar->previousCoords.y - avatar->currentCoords.y;
+    if ((dx || dy) && dx >= -1 && dx <= 1 && dy >= -1 && dy <= 1)
+    {
+        sprite->data[0] = dx;
+        sprite->data[1] = dy;
+    }
+    dx = sprite->data[0];
+    dy = sprite->data[1];
+    sprite->coordOffsetEnabled = player->coordOffsetEnabled;
+    sprite->oam.priority = player->oam.priority;
+    sprite->x = player->x + 16 * dx;
+    sprite->y = player->y + 16 * dy + 6;
+    sprite->invisible = player->invisible || MapGridGetCollisionAt(
+        avatar->currentCoords.x + dx, avatar->currentCoords.y + dy);
+}

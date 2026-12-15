@@ -1464,11 +1464,13 @@ void CB1_Overworld(void)
         DoCB1_Overworld(gMain.newKeys, gMain.heldKeys);
 }
 
+void ZapUpdateCompanion(void);
 static void OverworldBasic(void)
 {
     ScriptContext_RunScript();
     RunTasks();
     AnimateSprites();
+    ZapUpdateCompanion();
     CameraUpdate();
     UpdateCameraPanning();
     BuildOamBuffer();
