@@ -477,6 +477,7 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
+#include "data/object_events/zap_looks.h"
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
@@ -517,6 +518,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
+    {sZapPal0, 0x1124},
+    {sZapPal1, 0x1125},
     {}, // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.
         // If it's looking for a tag that isn't in this table, the game locks in an infinite loop.
 #endif
@@ -1917,6 +1920,17 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
 
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
+
+    if (graphicsId == OBJ_EVENT_GFX_BRENDAN_NORMAL || graphicsId == OBJ_EVENT_GFX_MAY_NORMAL)
+    {
+        u16 stage = VarGet(VAR_UNUSED_0x404E);
+        if (stage && stage <= 3)
+        {
+            if (graphicsId == OBJ_EVENT_GFX_MAY_NORMAL)
+                return stage == 3 ? &sZapLook11 : &sZapLook10;
+            return stage == 3 ? &sZapLook01 : &sZapLook00;
+        }
+    }
 
     if (graphicsId == OBJ_EVENT_GFX_BARD)
     {
