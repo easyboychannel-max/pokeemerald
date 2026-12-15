@@ -1,0 +1,3 @@
+const u16 gMetatiles_VelmoraGym[] = INCBIN_U16("data/tilesets/secondary/velmora_gym/metatiles.bin");
+
+const u16 gMetatileAttributes_VelmoraGym[] = INCBIN_U16("data/tilesets/secondary/velmora_gym/metatile_attributes.bin");

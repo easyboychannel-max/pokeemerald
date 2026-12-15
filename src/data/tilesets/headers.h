@@ -827,13 +827,14 @@ const struct Tileset gTileset_UnionRoom =
 };
 
 
+// Temporary indoor assets until the Velmora art is recovered.
 const struct Tileset gTileset_VelmoraGym =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_VelmoraGym,
-    .palettes = gTilesetPalettes_VelmoraGym,
-    .metatiles = gMetatiles_VelmoraGym,
-    .metatileAttributes = gMetatileAttributes_VelmoraGym,
+    .tiles = gTilesetTiles_GenericBuilding,
+    .palettes = gTilesetPalettes_GenericBuilding,
+    .metatiles = gMetatiles_GenericBuilding,
+    .metatileAttributes = gMetatileAttributes_GenericBuilding,
     .callback = NULL,
 };
