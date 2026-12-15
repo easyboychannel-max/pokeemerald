@@ -1529,7 +1529,7 @@ static bool8 RunFieldCallback(void)
     return TRUE;
 }
 
-void CB2_NewGame(void)
+static void StartGameAtMap(bool8 preview)
 {
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -1539,12 +1539,30 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    gFieldCallback = ExecuteTruckSequence;
+    if (preview)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_DEWFORD_TOWN), MAP_NUM(MAP_DEWFORD_TOWN), WARP_ID_NONE, 7, 11);
+        WarpIntoMap();
+        VarSet(VAR_UNUSED_0x404E, 1);
+        gFieldCallback = FieldCB_WarpExitFadeFromBlack;
+    }
+    else
+        gFieldCallback = ExecuteTruckSequence;
     gFieldCallback2 = NULL;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();
     SetMainCallback1(CB1_Overworld);
     SetMainCallback2(CB2_Overworld);
+}
+
+void CB2_NewGame(void)
+{
+    StartGameAtMap(FALSE);
+}
+
+void CB2_ZapPreview(void)
+{
+    StartGameAtMap(TRUE);
 }
 
 void CB2_WhiteOut(void)

@@ -1059,6 +1059,16 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
             default:
                 gPlttBufferUnfaded[0] = RGB_BLACK;
                 gPlttBufferFaded[0] = RGB_BLACK;
+                // Preview only: hold L (male) or R (female) through New Game.
+                if (JOY_HELD(L_BUTTON | R_BUTTON))
+                {
+                    extern void CB2_ZapPreview(void);
+                    gSaveBlock2Ptr->playerGender = JOY_HELD(R_BUTTON) ? FEMALE : MALE;
+                    NewGameBirchSpeech_SetDefaultPlayerName(gSaveBlock2Ptr->playerGender);
+                    DestroyTask(taskId);
+                    DoNamingScreen(NAMING_SCREEN_PLAYER, gSaveBlock2Ptr->playerName, gSaveBlock2Ptr->playerGender, 0, 0, CB2_ZapPreview);
+                    return;
+                }
                 gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
                 break;
             case ACTION_CONTINUE:

@@ -6,6 +6,7 @@ DewfordTown_House1_EventScript_Man::
 	end
 
 DewfordTown_House1_EventScript_Woman::
+	goto_if_ne VAR_UNUSED_0x404E, 0, Zap_Diana
 	msgbox DewfordTown_House1_Text_LifeGoesSlowlyOnIsland, MSGBOX_NPC
 	end
 
