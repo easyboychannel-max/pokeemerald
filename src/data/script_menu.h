@@ -794,6 +794,14 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+static const u8 sZapHeal[] = _("Cura Pokémon");
+static const u8 sZapBuy[] = _("Acquista");
+static const u8 sZapSell[] = _("Vendi");
+static const u8 sZapExit[] = _("Esci");
+static const struct MenuAction sZapServices[] = {
+    {sZapHeal}, {sZapBuy}, {sZapSell}, {sZapExit}
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -854,6 +862,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_GAME_CORNER_TMS]            = MULTICHOICE(MultichoiceList_GameCornerTMs),
     [MULTI_SSTIDAL_SLATEPORT_NO_BF]    = MULTICHOICE(MultichoiceList_SSTidalSlateportNoBF),
     [MULTI_FLOORS]                     = MULTICHOICE(MultichoiceList_Floors),
+    [115] = MULTICHOICE(sZapServices),
     [MULTI_VELMORA_ELEVATOR] = MULTICHOICE(MultichoiceList_VelmoraElevator),
     [MULTI_SHARDS_R]                   = MULTICHOICE(MultichoiceList_ShardsR),
     [MULTI_SHARDS_Y]                   = MULTICHOICE(MultichoiceList_ShardsY),

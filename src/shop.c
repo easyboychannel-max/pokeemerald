@@ -1267,3 +1267,18 @@ void CreateDecorationShop2Menu(const u16 *itemsForSale)
     SetShopItemsForSale(itemsForSale);
     SetShopMenuCallback(ScriptContext_Enable);
 }
+
+#include "event_data.h"
+void ZapMarket(void)
+{
+    static const u16 stock[] = {ITEM_POKE_BALL, ITEM_POTION, ITEM_ANTIDOTE,
+        ITEM_PARALYZE_HEAL, ITEM_SUPER_POTION, ITEM_ESCAPE_ROPE, ITEM_NONE};
+    u8 task = CreateShopMenu(MART_TYPE_NORMAL);
+    SetShopItemsForSale(stock);
+    ClearItemPurchases();
+    SetShopMenuCallback(ScriptContext_Enable);
+    if (gSpecialVar_0x8004)
+        Task_HandleShopMenuSell(task);
+    else
+        Task_HandleShopMenuBuy(task);
+}

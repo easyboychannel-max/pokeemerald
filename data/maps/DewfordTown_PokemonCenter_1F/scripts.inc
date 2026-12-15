@@ -9,12 +9,32 @@ DewfordTown_PokemonCenter_1F_OnTransition:
 	end
 
 DewfordTown_PokemonCenter_1F_EventScript_Nurse::
-	setvar VAR_0x800B, LOCALID_DEWFORD_NURSE
-	call Common_EventScript_PkmnCenterNurse
-	waitmessage
-	waitbuttonpress
+	lock
+	faceplayer
+	multichoice 0, 0, 115, FALSE
+	goto_if_eq VAR_RESULT, 0, Zap_Heal
+	goto_if_eq VAR_RESULT, 1, Zap_Buy
+	goto_if_eq VAR_RESULT, 2, Zap_Sell
 	release
 	end
+Zap_Heal:
+	special HealPlayerParty
+	playfanfare MUS_HEAL
+	waitfanfare
+	msgbox Zap_Healthy, MSGBOX_DEFAULT
+	release
+	end
+Zap_Buy:
+	setvar VAR_0x8004, 0
+	goto Zap_Shop
+Zap_Sell:
+	setvar VAR_0x8004, 1
+Zap_Shop:
+	special ZapMarket
+	release
+	end
+Zap_Healthy:
+	.string "La tua squadra è in forma!\nBuon viaggio, {PLAYER}!$"
 
 DewfordTown_PokemonCenter_1F_EventScript_PokefanF::
 	msgbox DewfordTown_PokemonCenter_1F_Text_StoneCavern, MSGBOX_NPC

@@ -543,3 +543,4 @@ gSpecials::
 	def_special ZapAlly
 	def_special ZapDuel, waitstate=1
 	def_special ZapGift
+	def_special ZapMarket, waitstate=1

@@ -232,3 +232,88 @@ Zap_Item2::
 Zap_Item3::
 	finditem ITEM_FULL_HEAL
 	end
+
+Zap_Desk::
+	lock
+	faceplayer
+	goto_if_ne VAR_UNUSED_0x404E, 3, Zap_NotReady
+	msgbox Zap_GymWelcome, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Zap_Release
+	closemessage
+	warp MAP_VELMORA_GYM_ELEVATOR, 2, 2
+	waitstate
+	end
+Zap_NotReady:
+	msgbox Zap_WaitHome, MSGBOX_DEFAULT
+Zap_Release:
+	release
+	end
+Zap_Floor::
+	lock
+	faceplayer
+	multichoice 0, 0, MULTI_VELMORA_ELEVATOR, FALSE
+	goto_if_eq VAR_RESULT, 0, Zap_Down
+	goto_if_ne VAR_RESULT, 1, Zap_Release
+	warp MAP_VELMORA_GYM_ARENA, 9, 8
+	waitstate
+	end
+Zap_Down:
+	warp MAP_VELMORA_GYM_RECEPTION, 6, 6
+	waitstate
+	end
+
+Zap_Leader::
+	lock
+	faceplayer
+	goto_if_ne VAR_UNUSED_0x404E, 3, Zap_NotReady
+	goto_if_set FLAG_BADGE01_GET, Zap_Gible
+	special HasEnoughMonsForDoubleBattle
+	goto_if_ne VAR_RESULT, 0, Zap_Two
+	msgbox Zap_Ready, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, Zap_Release
+	closemessage
+	special ZapDuel
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, 1, Zap_Rematch
+	setflag FLAG_BADGE01_GET
+	playfanfare MUS_OBTAIN_BADGE
+	msgbox Zap_Badge, MSGBOX_DEFAULT
+	waitfanfare
+Zap_Gible:
+	goto_if_set FLAG_UNUSED_0x025, Zap_Complete
+	getpartysize
+	goto_if_ge VAR_RESULT, 6, Zap_Full
+	special ZapGift
+	msgbox Zap_GiftText, MSGBOX_DEFAULT
+Zap_Complete:
+	msgbox Zap_Finish, MSGBOX_DEFAULT
+	goto Zap_Release
+Zap_Rematch:
+	special HealPlayerParty
+	msgbox Zap_Again, MSGBOX_DEFAULT
+	goto Zap_Release
+Zap_Full:
+	msgbox Zap_Space, MSGBOX_DEFAULT
+	goto Zap_Release
+Zap_Two:
+	msgbox Zap_Pair, MSGBOX_DEFAULT
+	goto Zap_Release
+
+Zap_WaitHome:
+	.string "Prima di salire, parla con Dafne\ne torna a casa da Diana.$"
+Zap_GymWelcome:
+	.string "Benvenuto in palestra!\nVuoi prendere l'ascensore?$"
+Zap_Ready:
+	.string "Dafne: Qui si lotta in doppio.\nNon ti farò sconti!\pVediamo se riesci a sorprendermi.\nCominciamo?$"
+Zap_Badge:
+	.string "Dafne: Incredibile! Mi hai battuta!\pHai conquistato la prima medaglia\ndi Drenastia!$"
+Zap_GiftText:
+	.string "Dafne: Ti presento un piccolo\nterremoto. È figlio del mio Garchomp!\pHai ricevuto un Gible cromatico!$"
+Zap_Finish:
+	.string "Dafne: Questa è solo la prima\ndi tante avventure!\pFine dell'Alpha 0.1.\nPuoi continuare a esplorare.$"
+Zap_Again:
+	.string "Dafne: La tua squadra è guarita.\nTorna quando vuoi per la rivincita!$"
+Zap_Space:
+	.string "Dafne: Ho un regalo per te.\nLibera un posto e torna qui!$"
+Zap_Pair:
+	.string "Dafne: Per la lotta in doppio\nservono due Pokémon in forma.$"
