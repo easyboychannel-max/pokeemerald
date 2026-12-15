@@ -314,6 +314,18 @@ static const struct MenuAction MultichoiceList_SSTidalSlateportNoBF[] =
     {gText_Exit},
 };
 
+
+static const u8 sText_VelmoraReception[] = _("Piano terra");
+static const u8 sText_VelmoraArena[] = _("1 Piano");
+static const u8 sText_VelmoraCancel[] = _("Annulla");
+
+static const struct MenuAction MultichoiceList_VelmoraElevator[] =
+{
+    {sText_VelmoraReception},
+    {sText_VelmoraArena},
+    {sText_VelmoraCancel},
+};
+
 static const struct MenuAction MultichoiceList_Floors[] =
 {
     {gText_5F},
@@ -842,6 +854,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_GAME_CORNER_TMS]            = MULTICHOICE(MultichoiceList_GameCornerTMs),
     [MULTI_SSTIDAL_SLATEPORT_NO_BF]    = MULTICHOICE(MultichoiceList_SSTidalSlateportNoBF),
     [MULTI_FLOORS]                     = MULTICHOICE(MultichoiceList_Floors),
+    [MULTI_VELMORA_ELEVATOR] = MULTICHOICE(MultichoiceList_VelmoraElevator),
     [MULTI_SHARDS_R]                   = MULTICHOICE(MultichoiceList_ShardsR),
     [MULTI_SHARDS_Y]                   = MULTICHOICE(MultichoiceList_ShardsY),
     [MULTI_SHARDS_RY]                  = MULTICHOICE(MultichoiceList_ShardsRY),
