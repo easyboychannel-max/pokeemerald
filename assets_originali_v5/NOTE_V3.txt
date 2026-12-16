@@ -1,0 +1,1 @@
+Revisione esclusivamente grafica. Conservare i design e le meccaniche. Le tavole sono riferimenti da convertire e validare per GBA. Schermata titolo esclusa. Riferimenti Zeraora di terzi non inclusi: verificare autorizzazione, inclusa quella per la tavola accreditata a Lenny Oliveira, prima di integrare gli asset.

@@ -1,0 +1,1 @@
+Zaino.png: riferimento grafico prioritario per la borsa. Adattare a 240x160, palette e VRAM GBA. Tradurre Breeding in Allevamento; usare SELECT invece di Y, verificando i conflitti. Correggere gli artefatti grafici del bug 022. Non aggiungere meccaniche non approvate.
