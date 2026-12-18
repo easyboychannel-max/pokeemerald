@@ -1,0 +1,1 @@
+7 tavole originali, 21 specie. Riferimenti grafici, non sprite GBA pronti. Verificare discrepanze: Limini Erba/Lotta nella tavola, Erba/Veleno nelle decisioni precedenti; Alaforte nella tavola aquila, Ali d’Aura nelle note precedenti. Non sovrascrivere decisioni senza conferma. Idrovolpe velocità 100 nella tavola, riduzione richiesta da verificare. Salamandra non inclusa.
