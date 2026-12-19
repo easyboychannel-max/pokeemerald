@@ -114,10 +114,10 @@
     {
       "id": "LAYOUT_DEWFORD_TOWN",
       "name": "DewfordTown_Layout",
-      "width": 36,
-      "height": 28,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Dewford",
+      "width": 24,
+      "height": 18,
+      "primary_tileset": "gTileset_ZapVelmoraPrimary",
+      "secondary_tileset": "gTileset_ZapVelmoraSecondary",
       "border_filepath": "data/layouts/DewfordTown/border.bin",
       "blockdata_filepath": "data/layouts/DewfordTown/map.bin"
     },
@@ -4444,20 +4444,20 @@
     {
       "id": "LAYOUT_VELMORA_WOODS",
       "name": "VelmoraWoods_Layout",
-      "width": 24,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Rustboro",
+      "width": 30,
+      "height": 21,
+      "primary_tileset": "gTileset_ZapBoscoNordPrimary",
+      "secondary_tileset": "gTileset_ZapBoscoNordSecondary",
       "border_filepath": "data/layouts/VelmoraWoods/border.bin",
       "blockdata_filepath": "data/layouts/VelmoraWoods/map.bin"
     },
     {
       "id": "LAYOUT_ZAP_ROUTE1",
       "name": "ZapRoute1_Layout",
-      "width": 24,
-      "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Rustboro",
+      "width": 23,
+      "height": 16,
+      "primary_tileset": "gTileset_ZapRoute1Primary",
+      "secondary_tileset": "gTileset_ZapRoute1Secondary",
       "border_filepath": "data/layouts/ZapRoute1/border.bin",
       "blockdata_filepath": "data/layouts/ZapRoute1/map.bin"
     },
@@ -4480,6 +4480,16 @@
       "secondary_tileset": "gTileset_Lavaridge",
       "border_filepath": "data/layouts/VelmoraVolcano/border.bin",
       "blockdata_filepath": "data/layouts/VelmoraVolcano/map.bin"
+    },
+    {
+      "id": "LAYOUT_ZAP_BOSCO_SUD",
+      "name": "ZapBoscoSud_Layout",
+      "width": 30,
+      "height": 19,
+      "primary_tileset": "gTileset_ZapBoscoSudPrimary",
+      "secondary_tileset": "gTileset_ZapBoscoSudSecondary",
+      "border_filepath": "data/layouts/ZapBoscoSud/border.bin",
+      "blockdata_filepath": "data/layouts/ZapBoscoSud/map.bin"
     }
   ]
 }
