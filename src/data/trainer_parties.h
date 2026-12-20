@@ -12441,7 +12441,7 @@ static const struct TrainerMonNoItemDefaultMoves sZapTeam0[] = {
 };
 
 static const struct TrainerMonNoItemDefaultMoves sZapTeam1[] = {
-    { .lvl = 6, .species = SPECIES_FLABEBE },
+    { .lvl = 7, .species = SPECIES_FLABEBE },
     { .lvl = 7, .species = SPECIES_BEEDRILL },
 };
 

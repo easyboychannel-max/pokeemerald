@@ -122,7 +122,10 @@
     "ZapRoute1",
     "ZapRoute2",
     "VelmoraVolcano",
-    "ZapBoscoSud"
+    "ZapBoscoSud",
+    "VelmoraCameraProtagonista",
+    "VelmoraCameraDiana",
+    "VelmoraLaboratorioDiana"
   ],
   "gMapGroup_IndoorLavaridge": [
     "LavaridgeTown_HerbShop",

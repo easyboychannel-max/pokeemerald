@@ -1153,7 +1153,7 @@ static void Cmd_accuracycheck(void)
             calc = (calc * 130) / 100; // 1.3 compound eyes boost
         if (WEATHER_HAS_EFFECT && gBattleMons[gBattlerTarget].ability == ABILITY_SAND_VEIL && gBattleWeather & B_WEATHER_SANDSTORM)
             calc = (calc * 80) / 100; // 1.2 sand veil loss
-        if (gBattleMons[gBattlerAttacker].ability == ABILITY_HUSTLE && IS_TYPE_PHYSICAL(type))
+        if (gBattleMons[gBattlerAttacker].ability == ABILITY_HUSTLE && (gBattleMoves[gCurrentMove].category == 2))
             calc = (calc * 80) / 100; // 1.2 hustle loss
 
         if (gBattleMons[gBattlerTarget].item == ITEM_ENIGMA_BERRY)
@@ -1184,6 +1184,16 @@ static void Cmd_accuracycheck(void)
 
             CheckWonderGuardAndLevitate();
         }
+        if (!(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+            && gBattleMoves[move].power > 0
+            && GetBattlerSide(gBattlerAttacker) != GetBattlerSide(gBattlerTarget)
+            && ZapTryBondEffect(gBattlerTarget, ZAP_BOND_DODGE))
+        {
+            gMoveResultFlags |= MOVE_RESULT_MISSED;
+            gBattleCommunication[MISS_TYPE] = B_MSG_AVOIDED_ATK;
+            gBattleStruct->zapBondPendingDodge = gBattlerTarget + 1;
+        }
+
         JumpIfMoveFailed(7, move);
     }
 }
@@ -1427,6 +1437,17 @@ static void Cmd_typecalc(void)
     }
     if (gMoveResultFlags & MOVE_RESULT_DOESNT_AFFECT_FOE)
         gProtectStructs[gBattlerAttacker].targetNotAffected = 1;
+
+    if (gBattleMons[gBattlerTarget].ability == ABILITY_PELLEDURA
+        && (gMoveResultFlags & MOVE_RESULT_SUPER_EFFECTIVE)
+        && !(gMoveResultFlags & MOVE_RESULT_NOT_VERY_EFFECTIVE)
+        && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+        && gBattleMoveDamage > 0)
+    {
+        gBattleMoveDamage = gBattleMoveDamage * 75 / 100;
+        if (gBattleMoveDamage == 0)
+            gBattleMoveDamage = 1;
+    }
 
     gBattlescriptCurrInstr++;
 }
@@ -1702,6 +1723,17 @@ static void Cmd_adjustnormaldamage(void)
             gLastUsedItem = gBattleMons[gBattlerTarget].item;
         }
     }
+    else if (!(gBattleMons[gBattlerTarget].status2 & STATUS2_SUBSTITUTE)
+        && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+        && gBattleMons[gBattlerTarget].hp > 0
+        && gBattleMoveDamage >= gBattleMons[gBattlerTarget].hp
+        && ZapTryBondEffect(gBattlerTarget, ZAP_BOND_KO))
+    {
+        gBattleMoveDamage = gBattleMons[gBattlerTarget].hp - 1;
+        gMoveResultFlags |= MOVE_RESULT_FOE_ENDURED;
+        gBattleStruct->zapBondPendingKO = gBattlerTarget + 1;
+    }
+
     gBattlescriptCurrInstr++;
 }
 
@@ -1745,6 +1777,17 @@ static void Cmd_adjustnormaldamage2(void)
             gLastUsedItem = gBattleMons[gBattlerTarget].item;
         }
     }
+    else if (!(gBattleMons[gBattlerTarget].status2 & STATUS2_SUBSTITUTE)
+        && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
+        && gBattleMons[gBattlerTarget].hp > 0
+        && gBattleMoveDamage >= gBattleMons[gBattlerTarget].hp
+        && ZapTryBondEffect(gBattlerTarget, ZAP_BOND_KO))
+    {
+        gBattleMoveDamage = gBattleMons[gBattlerTarget].hp - 1;
+        gMoveResultFlags |= MOVE_RESULT_FOE_ENDURED;
+        gBattleStruct->zapBondPendingKO = gBattlerTarget + 1;
+    }
+
     gBattlescriptCurrInstr++;
 }
 
@@ -1943,7 +1986,7 @@ static void Cmd_datahpupdate(void)
                 // Note: While physicalDmg/specialDmg below are only distinguished between for Counter/Mirror Coat, they are
                 //       used in combination as general damage trackers for other purposes. specialDmg is additionally used
                 //       to help determine if a fire move should defrost the target.
-                if (IS_TYPE_PHYSICAL(moveType) && !(gHitMarker & HITMARKER_PASSIVE_HP_UPDATE) && gCurrentMove != MOVE_PAIN_SPLIT)
+                if ((gBattleMoves[gCurrentMove].category == 2) && !(gHitMarker & HITMARKER_PASSIVE_HP_UPDATE) && gCurrentMove != MOVE_PAIN_SPLIT)
                 {
                     // Record physical damage/attacker for Counter
                     gProtectStructs[gActiveBattler].physicalDmg = gHpDealt;
@@ -1959,7 +2002,7 @@ static void Cmd_datahpupdate(void)
                         gSpecialStatuses[gActiveBattler].physicalBattlerId = gBattlerTarget;
                     }
                 }
-                else if (!IS_TYPE_PHYSICAL(moveType) && !(gHitMarker & HITMARKER_PASSIVE_HP_UPDATE))
+                else if ((gBattleMoves[gCurrentMove].category == 3) && !(gHitMarker & HITMARKER_PASSIVE_HP_UPDATE))
                 {
                     // Record special damage/attacker for Mirror Coat
                     gProtectStructs[gActiveBattler].specialDmg = gHpDealt;
@@ -2059,6 +2102,26 @@ static void Cmd_resultmessage(void)
 
     if (gBattleControllerExecFlags)
         return;
+
+    if (gBattleStruct->zapBondPendingDodge == gBattlerTarget + 1)
+    {
+        gBattleStruct->zapBondPendingDodge = 0;
+        gBattleCommunication[MSG_DISPLAY] = 1;
+        PrepareStringBattle(STRINGID_ZAP_BOND_DODGE, gBattlerAttacker);
+        gBattlescriptCurrInstr++;
+        return;
+    }
+
+    if (gBattleStruct->zapBondPendingKO == gBattlerTarget + 1)
+    {
+        gBattleStruct->zapBondPendingKO = 0;
+        gMoveResultFlags &= ~MOVE_RESULT_FOE_ENDURED;
+        gBattleCommunication[MSG_DISPLAY] = 1;
+        PrepareStringBattle(STRINGID_ZAP_BOND_KO, gBattlerAttacker);
+        gBattlescriptCurrInstr++;
+        return;
+    }
+
 
     if (gMoveResultFlags & MOVE_RESULT_MISSED && (!(gMoveResultFlags & MOVE_RESULT_DOESNT_AFFECT_FOE) || gBattleCommunication[MISS_TYPE] > B_MSG_AVOIDED_ATK))
     {
@@ -4648,7 +4711,7 @@ static void Cmd_switchindataupdate(void)
 
     gBattleMons[gActiveBattler].types[0] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[0];
     gBattleMons[gActiveBattler].types[1] = gSpeciesInfo[gBattleMons[gActiveBattler].species].types[1];
-    gBattleMons[gActiveBattler].ability = GetAbilityBySpecies(gBattleMons[gActiveBattler].species, gBattleMons[gActiveBattler].abilityNum);
+    /* Ability already supplied by battle controller. */
 
     // check knocked off item
     i = GetBattlerSide(gActiveBattler);
@@ -8442,7 +8505,7 @@ static void Cmd_healpartystatus(void)
                          && !(gAbsentBattlerFlags & gBitTable[gActiveBattler]))
                     ability = gBattleMons[gActiveBattler].ability;
                 else
-                    ability = GetAbilityBySpecies(species, abilityNum);
+                    ability = GetMonAbility(&party[i]);
 
                 if (ability != ABILITY_SOUNDPROOF)
                     toHeal |= (1 << i);

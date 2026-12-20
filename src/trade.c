@@ -3118,6 +3118,10 @@ static void TradeMons(u8 playerPartyIdx, u8 partnerPartyIdx)
     // By default, a Pokémon received from a trade will have 70 Friendship.
     // Eggs use Friendship to track egg cycles, so don't set this on Eggs.
     friendship = 70;
+    if ((GetMonData(playerMon, MON_DATA_UNUSED_RIBBONS) & 1)
+        && GetMonData(playerMon, MON_DATA_FRIENDSHIP) > friendship)
+        friendship = GetMonData(playerMon, MON_DATA_FRIENDSHIP);
+
     if (!GetMonData(playerMon, MON_DATA_IS_EGG))
         SetMonData(playerMon, MON_DATA_FRIENDSHIP, &friendship);
 

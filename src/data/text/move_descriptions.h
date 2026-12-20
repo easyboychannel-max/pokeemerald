@@ -1393,6 +1393,8 @@ static const u8 sLeafBladeDescription[] = _(
     "Slashes with a sharp leaf.\n"
     "High critical-hit ratio.");
 
+
+
 static const u8 sDragonDanceDescription[] = _(
     "A mystical dance that ups\n"
     "ATTACK and SPEED.");
@@ -1418,6 +1420,22 @@ static const u8 sPsychoBoostDescription[] = _(
     "but sharply lowers SP. ATK.");
 
 // MOVE_NONE is ignored in this table. Make sure to always subtract 1 before getting the right pointer.
+static const u8 sHoneClawsDescription[] = _("Aumenta Attacco\ne precisione.");
+
+static const u8 sVoltSwitchDescription[] = _("Dopo il colpo torna\nper dare il cambio.");
+
+static const u8 sPowerUpPunchDescription[] = _("Un pugno che aumenta\nanche l’Attacco.");
+
+static const u8 sDrainPunchDescription[] = _("Recupera metà dei PS\nsottratti al nemico.");
+
+static const u8 sPlayRoughDescription[] = _("Può ridurre l’Attacco\ndel nemico.");
+
+static const u8 sPlasmaFistsDescription[] = _("Normale diventa Elettro\nfino a fine turno.");
+
+static const u8 sWildChargeDescription[] = _("Causa un contraccolpo\npari a 1/4 del danno.");
+
+static const u8 sCloseCombatDescription[] = _("Riduce la propria\nDifesa e Dif. Sp.");
+
 const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
 {
     [MOVE_POUND - 1] = sPoundDescription,
@@ -1769,9 +1787,18 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_CALM_MIND - 1] = sCalmMindDescription,
     [MOVE_LEAF_BLADE - 1] = sLeafBladeDescription,
     [MOVE_DRAGON_DANCE - 1] = sDragonDanceDescription,
+
     [MOVE_ROCK_BLAST - 1] = sRockBlastDescription,
     [MOVE_SHOCK_WAVE - 1] = sShockWaveDescription,
     [MOVE_WATER_PULSE - 1] = sWaterPulseDescription,
     [MOVE_DOOM_DESIRE - 1] = sDoomDesireDescription,
     [MOVE_PSYCHO_BOOST - 1] = sPsychoBoostDescription,
+    [MOVE_HONE_CLAWS - 1] = sHoneClawsDescription,
+    [MOVE_VOLT_SWITCH - 1] = sVoltSwitchDescription,
+    [MOVE_POWER_UP_PUNCH - 1] = sPowerUpPunchDescription,
+    [MOVE_DRAIN_PUNCH - 1] = sDrainPunchDescription,
+    [MOVE_PLAY_ROUGH - 1] = sPlayRoughDescription,
+    [MOVE_PLASMA_FISTS - 1] = sPlasmaFistsDescription,
+    [MOVE_WILD_CHARGE - 1] = sWildChargeDescription,
+    [MOVE_CLOSE_COMBAT - 1] = sCloseCombatDescription,
 };

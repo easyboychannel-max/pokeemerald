@@ -7667,19 +7667,47 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
     },
 
-    [SPECIES_OLD_UNOWN_N] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_LIMINI] = {.baseHP=50, .baseAttack=60, .baseDefense=40, .baseSpeed=60, .baseSpAttack=40, .baseSpDefense=40, .types={TYPE_GRASS, TYPE_FIGHTING}, .abilities={ABILITY_NONE, ABILITY_NONE}, .catchRate=255, .expYield=60, .eggCycles=25, .genderRatio=127, .friendship=70, .growthRate=GROWTH_MEDIUM_FAST, .eggGroups={EGG_GROUP_GRASS, EGG_GROUP_GRASS}},
 
-    [SPECIES_OLD_UNOWN_O] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_CITRASH] = {.baseHP=70, .baseAttack=80, .baseDefense=60, .baseSpeed=75, .baseSpAttack=50, .baseSpDefense=60, .types={TYPE_GRASS, TYPE_FIGHTING}, .abilities={ABILITY_NONE, ABILITY_NONE}, .catchRate=120, .expYield=120, .eggCycles=25, .genderRatio=127, .friendship=70, .growthRate=GROWTH_MEDIUM_FAST, .eggGroups={EGG_GROUP_GRASS, EGG_GROUP_GRASS}},
 
-    [SPECIES_OLD_UNOWN_P] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_CITRUGNO] = {.baseHP=90, .baseAttack=115, .baseDefense=85, .baseSpeed=95, .baseSpAttack=70, .baseSpDefense=85, .types={TYPE_GRASS, TYPE_FIGHTING}, .abilities={ABILITY_NONE, ABILITY_NONE}, .catchRate=45, .expYield=210, .eggCycles=25, .genderRatio=127, .friendship=70, .growthRate=GROWTH_MEDIUM_FAST, .eggGroups={EGG_GROUP_GRASS, EGG_GROUP_GRASS}},
 
-    [SPECIES_OLD_UNOWN_Q] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_GABITE] = {
+        .baseHP = 68, .baseAttack = 90, .baseDefense = 65,
+        .baseSpeed = 82, .baseSpAttack = 50, .baseSpDefense = 55,
+        .types = {TYPE_DRAGON, TYPE_GROUND}, .abilities = {ABILITY_SAND_VEIL, ABILITY_NONE},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_R] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_GIBLE_DRENASTIA] = {
+        .baseHP = 58, .baseAttack = 70, .baseDefense = 45,
+        .baseSpeed = 42, .baseSpAttack = 40, .baseSpDefense = 45,
+        .types = {TYPE_WATER, TYPE_DRAGON}, .abilities = {ABILITY_PELLEDURA, ABILITY_ROUGH_SKIN},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_S] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_GABITE_DRENASTIA] = {
+        .baseHP = 68, .baseAttack = 90, .baseDefense = 65,
+        .baseSpeed = 82, .baseSpAttack = 50, .baseSpDefense = 55,
+        .types = {TYPE_WATER, TYPE_DRAGON}, .abilities = {ABILITY_PELLEDURA, ABILITY_ROUGH_SKIN},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
-    [SPECIES_OLD_UNOWN_T] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_GARCHOMP_DRENASTIA] = {
+        .baseHP = 108, .baseAttack = 130, .baseDefense = 95,
+        .baseSpeed = 102, .baseSpAttack = 80, .baseSpDefense = 85,
+        .types = {TYPE_WATER, TYPE_DRAGON}, .abilities = {ABILITY_PELLEDURA, ABILITY_ROUGH_SKIN},
+        .catchRate = 90, .expYield = 60, .eggCycles = 25,
+        .genderRatio = 127, .friendship = 70, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 
     [SPECIES_OLD_UNOWN_U] = OLD_UNOWN_SPECIES_INFO,
 

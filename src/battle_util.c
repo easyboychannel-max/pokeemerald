@@ -2588,6 +2588,32 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
             if (gBattleMons[battler].hp != 0)
             {
                 gBattlerAttacker = battler;
+
+            if (((gBattleMons[battler].status1 & STATUS1_PARALYSIS)
+                 && ZapTryBondEffect(battler, ZAP_BOND_PARALYSIS))
+                || ((gBattleMons[battler].status1
+                     & (STATUS1_POISON | STATUS1_TOXIC_POISON))
+                    && ZapTryBondEffect(battler, ZAP_BOND_POISON)))
+            {
+                bool8 paralysis = (gBattleMons[battler].status1
+                                   & STATUS1_PARALYSIS) != 0;
+
+                gBattleMons[battler].status1 = 0;
+                gBattleScripting.battler = gActiveBattler = battler;
+
+                BattleScriptPushCursorAndCallback(
+                    paralysis ? BattleScript_ZapBondParalysis
+                              : BattleScript_ZapBondPoison);
+
+                BtlController_EmitSetMonData(
+                    B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE,
+                    0, 4, &gBattleMons[battler].status1);
+
+                MarkBattlerForControllerExec(gActiveBattler);
+                effect++;
+                break;
+            }
+
                 switch (gLastUsedAbility)
                 {
                 case ABILITY_RAIN_DISH:
@@ -2757,7 +2783,7 @@ u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveA
                  && TARGET_TURN_DAMAGED
                  && (gBattleMoves[move].flags & FLAG_MAKES_CONTACT))
                 {
-                    gBattleMoveDamage = gBattleMons[gBattlerAttacker].maxHP / 16;
+                    gBattleMoveDamage = gBattleMons[gBattlerAttacker].maxHP / 8;
                     if (gBattleMoveDamage == 0)
                         gBattleMoveDamage = 1;
                     BattleScriptPushCursor();
@@ -4021,4 +4047,33 @@ u8 IsMonDisobedient(void)
             return DISOBEDIENCE_IGNORED;
         }
     }
+}
+
+
+bool8 ZapTryBondEffect(u8 battler, u8 effect)
+{
+    u8 slot;
+
+    if (gBattleStruct == NULL || battler >= MAX_BATTLERS_COUNT)
+        return FALSE;
+
+    if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+        return FALSE;
+
+    slot = gBattlerPartyIndexes[battler];
+
+    if (slot >= PARTY_SIZE)
+        return FALSE;
+
+    if (!(GetMonData(&gPlayerParty[slot], MON_DATA_UNUSED_RIBBONS) & 1))
+        return FALSE;
+
+    if (gBattleStruct->zapBondUsed[slot] & effect)
+        return FALSE;
+
+    if (Random() % 100 >= 10)
+        return FALSE;
+
+    gBattleStruct->zapBondUsed[slot] |= effect;
+    return TRUE;
 }

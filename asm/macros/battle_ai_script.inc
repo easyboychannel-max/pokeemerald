@@ -617,3 +617,13 @@
 	.macro if_any_move_encored battler:req, ptr:req
 	if_any_move_disabled_or_encored \battler, 1, \ptr
 	.endm
+
+.macro if_target_has_category category:req, destination:req
+    .byte 0x63
+    .byte \category
+    .4byte \destination
+.endm
+
+.macro get_move_category_from_result
+    .byte 0x64
+.endm

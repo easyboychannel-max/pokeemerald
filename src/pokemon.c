@@ -3129,6 +3129,10 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     if (attacker->ability == ABILITY_SUPERPLASMA && type == TYPE_ELECTRIC)
         gBattleMovePower = gBattleMovePower * 110 / 100;
 
+    if (attacker->ability == ABILITY_AURADRAGO && type == TYPE_DRAGON)
+        gBattleMovePower = gBattleMovePower * 120 / 100;
+
+
     attack = attacker->attack;
     defense = defender->defense;
     spAttack = attacker->spAttack;
@@ -3176,7 +3180,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
         if (attackerHoldEffect == sHoldEffectToType[i][0]
             && type == sHoldEffectToType[i][1])
         {
-            if (IS_TYPE_PHYSICAL(type))
+            if ((gBattleMoves[move].category == 2))
                 attack = (attack * (attackerHoldEffectParam + 100)) / 100;
             else
                 spAttack = (spAttack * (attackerHoldEffectParam + 100)) / 100;
@@ -3232,7 +3236,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     if (gBattleMoves[gCurrentMove].effect == EFFECT_EXPLOSION)
         defense /= 2;
 
-    if (IS_TYPE_PHYSICAL(type))
+    if ((gBattleMoves[move].category == 2))
     {
         if (gCritMultiplier == 2)
         {
@@ -3287,7 +3291,7 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
     if (type == TYPE_MYSTERY)
         damage = 0; // is ??? type. does 0 damage.
 
-    if (IS_TYPE_SPECIAL(type))
+    if ((gBattleMoves[move].category == 3))
     {
         if (gCritMultiplier == 2)
         {
@@ -4560,6 +4564,15 @@ u8 GetMonAbility(struct Pokemon *mon)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
     u8 abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM, NULL);
+    if ((species == SPECIES_GIBLE_DRENASTIA
+        || species == SPECIES_GABITE_DRENASTIA
+        || species == SPECIES_GARCHOMP_DRENASTIA)
+        && (GetMonData(mon, MON_DATA_UNUSED_RIBBONS, NULL) & 1))
+    {
+        gLastUsedAbility = ABILITY_AURADRAGO;
+        return ABILITY_AURADRAGO;
+    }
+
     return GetAbilityBySpecies(species, abilityNum);
 }
 
@@ -4707,7 +4720,7 @@ void CopyPlayerPartyMonToBattleData(u8 battler, u8 partyIndex)
     gBattleMons[battler].otId = GetMonData(&gPlayerParty[partyIndex], MON_DATA_OT_ID, NULL);
     gBattleMons[battler].types[0] = gSpeciesInfo[gBattleMons[battler].species].types[0];
     gBattleMons[battler].types[1] = gSpeciesInfo[gBattleMons[battler].species].types[1];
-    gBattleMons[battler].ability = GetAbilityBySpecies(gBattleMons[battler].species, gBattleMons[battler].abilityNum);
+    gBattleMons[battler].ability = GetMonAbility(&gPlayerParty[partyIndex]);
     GetMonData(&gPlayerParty[partyIndex], MON_DATA_NICKNAME, nickname);
     StringCopy_Nickname(gBattleMons[battler].nickname, nickname);
     GetMonData(&gPlayerParty[partyIndex], MON_DATA_OT_NAME, gBattleMons[battler].otName);
@@ -4737,7 +4750,11 @@ bool8 ExecuteTableBasedItemEffect(struct Pokemon *mon, u16 item, u8 partyIndex, 
         if (friendshipChange > 0 && holdEffect == HOLD_EFFECT_FRIENDSHIP_UP)                            \
             friendship += 150 * friendshipChange / 100;                                                 \
         else                                                                                            \
-            friendship += friendshipChange;                                                             \
+            if (friendshipChange < 0
+                    && (GetMonData(mon, MON_DATA_UNUSED_RIBBONS, NULL) & 1))
+                    friendshipChange = 0;
+
+                friendship += friendshipChange;                                                             \
         if (friendshipChange > 0)                                                                       \
         {                                                                                               \
             if (GetMonData(mon, MON_DATA_POKEBALL, NULL) == ITEM_LUXURY_BALL)                           \
@@ -5966,6 +5983,11 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
         }
 
         mod = sFriendshipEventModifiers[event][friendshipLevel];
+
+        // ZAP: permanent bond prevents friendship loss.
+        if (mod < 0 && (GetMonData(mon, MON_DATA_UNUSED_RIBBONS, NULL) & 1))
+            return;
+
         if (mod > 0 && holdEffect == HOLD_EFFECT_FRIENDSHIP_UP)
             // 50% increase, rounding down
             mod = (150 * mod) / 100;

@@ -444,6 +444,9 @@ struct BattleStruct
     u8 arenaLostPlayerMons; // Bits for party member, lost as in referee's decision, not by fainting.
     u8 arenaLostOpponentMons;
     u8 alreadyStatusedMoveAttempt; // As bits for battlers; For example when using Thunder Wave on an already paralyzed Pokémon.
+    u8 zapBondUsed[PARTY_SIZE];
+    u8 zapBondPendingKO;
+    u8 zapBondPendingDodge;
 };
 
 // The palaceFlags member of struct BattleStruct contains 1 flag per move to indicate which moves the AI should consider,
@@ -701,6 +704,14 @@ extern u16 gExpShareExp;
 extern struct BattleEnigmaBerry gEnigmaBerries[MAX_BATTLERS_COUNT];
 extern struct BattleScripting gBattleScripting;
 extern struct BattleStruct *gBattleStruct;
+
+#define ZAP_BOND_KO        (1 << 0)
+#define ZAP_BOND_DODGE     (1 << 1)
+#define ZAP_BOND_PARALYSIS (1 << 2)
+#define ZAP_BOND_POISON    (1 << 3)
+
+bool8 ZapTryBondEffect(u8 battler, u8 effect);
+
 extern u8 *gLinkBattleSendBuffer;
 extern u8 *gLinkBattleRecvBuffer;
 extern struct BattleResources *gBattleResources;

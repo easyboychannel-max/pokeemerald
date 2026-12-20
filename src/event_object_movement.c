@@ -468,6 +468,7 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_LUGIA                   0x1121
 #define OBJ_EVENT_PAL_TAG_RS_BRENDAN              0x1122
 #define OBJ_EVENT_PAL_TAG_RS_MAY                  0x1123
+#define OBJ_EVENT_PAL_TAG_ZAP_FEMMINA 0x1127
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -482,17 +483,31 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 static const u16 sZapFieldPalette[] = INCBIN_U16("graphics/zap/fieldpal.bin");
 static const u8 sZapFieldSprite[] ALIGNED(4) = INCBIN_U8("graphics/zap/walk.bin");
 static const struct SpriteFrameImage sZapFieldFrames[] = {
-    [0 ... 8] = {sZapFieldSprite, 128},
+    {sZapFieldSprite + 0, 512},
+    {sZapFieldSprite + 512, 512},
+    {sZapFieldSprite + 1024, 512},
+    {sZapFieldSprite + 1536, 512},
+    {sZapFieldSprite + 2048, 512},
+    {sZapFieldSprite + 2560, 512},
+    {sZapFieldSprite + 3072, 512},
+    {sZapFieldSprite + 3584, 512},
+    {sZapFieldSprite + 4096, 512},
 };
 static const struct ObjectEventGraphicsInfo sZapFieldInfo = {
     .tileTag = TAG_NONE, .paletteTag = 0x1126, .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
-    .size = 128, .width = 16, .height = 16, .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .size = 512, .width = 32, .height = 32, .paletteSlot = PALSLOT_NPC_SPECIAL,
     .shadowSize = SHADOW_SIZE_S, .tracks = TRACKS_FOOT,
-    .oam = &gObjectEventBaseOam_16x16, .subspriteTables = sOamTables_16x16,
+    .oam = &gObjectEventBaseOam_32x32, .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Standard, .images = sZapFieldFrames, .affineAnims = gDummySpriteAffineAnimTable,
 };
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
+    {sZapSportPalette11, 0x112D},
+    {sZapSportPalette01, 0x112C},
+    {sZapRecruitFPalette, 0x112B},
+    {sZapRecruitMPalette, 0x112A},
+    {sZapDafnePalette, 0x1129},
+    {sZapDianaPalette, 0x1128},
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
@@ -511,6 +526,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Vigoroth,              OBJ_EVENT_PAL_TAG_VIGOROTH},
     {gObjectEventPal_EnemyZigzagoon,        OBJ_EVENT_PAL_TAG_ZIGZAGOON},
     {gObjectEventPal_May,                   OBJ_EVENT_PAL_TAG_MAY},
+    {gObjectEventPal_ZapFemmina, OBJ_EVENT_PAL_TAG_ZAP_FEMMINA},
     {gObjectEventPal_MayReflection,         OBJ_EVENT_PAL_TAG_MAY_REFLECTION},
     {gObjectEventPal_MovingBox,             OBJ_EVENT_PAL_TAG_MOVING_BOX},
     {gObjectEventPal_CableCar,              OBJ_EVENT_PAL_TAG_CABLE_CAR},
@@ -528,15 +544,10 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Lugia,                 OBJ_EVENT_PAL_TAG_LUGIA},
     {gObjectEventPal_RubySapphireBrendan,   OBJ_EVENT_PAL_TAG_RS_BRENDAN},
     {gObjectEventPal_RubySapphireMay,       OBJ_EVENT_PAL_TAG_RS_MAY},
-#ifdef BUGFIX
-    {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
-#else
     {sZapPal0, 0x1124},
     {sZapPal1, 0x1125},
     {sZapFieldPalette, 0x1126},
-    {}, // BUG: FindObjectEventPaletteIndexByTag looks for OBJ_EVENT_PAL_TAG_NONE and not 0x0.
-        // If it's looking for a tag that isn't in this table, the game locks in an infinite loop.
-#endif
+    {NULL, OBJ_EVENT_PAL_TAG_NONE},
 };
 
 static const u16 sReflectionPaletteTags_Brendan[] = {
@@ -563,6 +574,7 @@ static const u16 sReflectionPaletteTags_PlayerUnderwater[] = {
 static const struct PairedPalettes sPlayerReflectionPaletteSets[] = {
     {OBJ_EVENT_PAL_TAG_BRENDAN,           sReflectionPaletteTags_Brendan},
     {OBJ_EVENT_PAL_TAG_MAY,               sReflectionPaletteTags_May},
+    {OBJ_EVENT_PAL_TAG_ZAP_FEMMINA, sReflectionPaletteTags_May},
     {OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER, sReflectionPaletteTags_PlayerUnderwater},
     {OBJ_EVENT_PAL_TAG_NONE,              NULL},
 };
@@ -1930,6 +1942,9 @@ static void SetBerryTreeGraphics(struct ObjectEvent *objectEvent, struct Sprite 
 
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
 {
+    if (graphicsId == OBJ_EVENT_GFX_ZAP_ZERAORA)
+        return &sZapFieldInfo;
+
     u8 bard;
 
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
@@ -8987,7 +9002,7 @@ void ZapUpdateCompanion(void)
     static const struct SpritePalette pal = {sZapFieldPalette, 0x11C5};
     static const struct SpriteTemplate tpl = {
         .tileTag = TAG_NONE, .paletteTag = 0x11C5,
-        .oam = &gObjectEventBaseOam_16x16, .anims = sAnimTable_Standard,
+        .oam = &gObjectEventBaseOam_32x32, .anims = sAnimTable_Standard,
         .images = sZapFieldFrames, .affineAnims = gDummySpriteAffineAnimTable,
         .callback = SpriteCallbackDummy,
     };
@@ -8995,6 +9010,19 @@ void ZapUpdateCompanion(void)
     struct Sprite *sprite, *player;
     struct ObjectEvent *avatar;
     int dx, dy;
+    u8 direction, anim;
+
+    if (!FlagGet(FLAG_UNUSED_0x020))
+    {
+        if (id < MAX_SPRITES
+         && gSprites[id].inUse
+         && gSprites[id].template == &tpl)
+            DestroySprite(&gSprites[id]);
+
+        id = MAX_SPRITES;
+        return;
+    }
+
     if (!FlagGet(FLAG_UNUSED_0x020) || gPlayerAvatar.spriteId >= MAX_SPRITES
         || gPlayerAvatar.objectEventId >= OBJECT_EVENTS_COUNT)
         return;
@@ -9025,6 +9053,41 @@ void ZapUpdateCompanion(void)
     sprite->oam.priority = player->oam.priority;
     sprite->x = player->x + 16 * dx;
     sprite->y = player->y + 16 * dy + 6;
+
+
+    if (dx > 0)
+        direction = ANIM_STD_FACE_WEST;
+    else if (dx < 0)
+        direction = ANIM_STD_FACE_EAST;
+    else if (dy > 0)
+        direction = ANIM_STD_FACE_NORTH;
+    else
+        direction = ANIM_STD_FACE_SOUTH;
+
+    anim = direction;
+
+    if (gPlayerAvatar.tileTransitionState != T_NOT_MOVING)
+    {
+        switch (direction)
+        {
+        case ANIM_STD_FACE_WEST:
+            anim = ANIM_STD_GO_WEST;
+            break;
+        case ANIM_STD_FACE_EAST:
+            anim = ANIM_STD_GO_EAST;
+            break;
+        case ANIM_STD_FACE_NORTH:
+            anim = ANIM_STD_GO_NORTH;
+            break;
+        default:
+            anim = ANIM_STD_GO_SOUTH;
+            break;
+        }
+    }
+
+    if (sprite->animNum != anim)
+        StartSpriteAnim(sprite, anim);
+
     sprite->invisible = player->invisible || MapGridGetCollisionAt(
         avatar->currentCoords.x + dx, avatar->currentCoords.y + dy);
 }

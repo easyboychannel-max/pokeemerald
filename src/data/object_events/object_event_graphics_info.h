@@ -1691,7 +1691,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MrBrineysBoat = {
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MayNormal = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_MAY,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ZAP_FEMMINA,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
     .size = 512,
     .width = 16,
@@ -2240,39 +2240,43 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DevonEmployee = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const u16 sZapRecruitMPalette[] = {31775, 21342, 12986, 9648, 11593, 8458, 10504, 9479, 8422, 6311, 6309, 5252, 3139, 3137, 1057, 0};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaMemberM = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_4,
+    .paletteTag = 0x112A,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
-    .size = 256,
-    .width = 16,
+    .size = 512,
+    .width = 32,
     .height = 32,
     .paletteSlot = PALSLOT_NPC_4,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .disableReflectionPaletteLoad = FALSE,
     .tracks = TRACKS_FOOT,
-    .oam = &gObjectEventBaseOam_16x32,
-    .subspriteTables = sOamTables_16x32,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_AquaMemberM,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+static const u16 sZapRecruitFPalette[] = {31775, 19260, 11895, 8659, 11692, 7469, 9546, 10536, 8455, 5321, 6342, 6309, 3172, 3138, 1057, 0};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AquaMemberF = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_4,
+    .paletteTag = 0x112B,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
-    .size = 256,
-    .width = 16,
+    .size = 512,
+    .width = 32,
     .height = 32,
-    .paletteSlot = PALSLOT_NPC_4,
+    .paletteSlot = PALSLOT_NPC_2,
     .shadowSize = SHADOW_SIZE_M,
     .inanimate = FALSE,
     .disableReflectionPaletteLoad = FALSE,
     .tracks = TRACKS_FOOT,
-    .oam = &gObjectEventBaseOam_16x32,
-    .subspriteTables = sOamTables_16x32,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_AquaMemberF,
     .affineAnims = gDummySpriteAffineAnimTable,
@@ -4650,5 +4654,79 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoOh = {
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_HoOh,
     .images = sPicTable_HoOh,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+
+static const u16 sZapDianaPalette[] = {
+    31775, 27550, 22267, 13846, 13710, 10573, 10540, 10538, 8425, 7368, 6311, 5252, 2115, 1057, 0, 0
+};
+static const u8 sZapDianaTiles[] ALIGNED(4) =
+    INCBIN_U8("graphics/zap/diana.bin");
+
+static const struct SpriteFrameImage sZapDianaFrames[] = {
+    {sZapDianaTiles + 0, 512},
+    {sZapDianaTiles + 512, 512},
+    {sZapDianaTiles + 1024, 512},
+    {sZapDianaTiles + 1536, 512},
+    {sZapDianaTiles + 2048, 512},
+    {sZapDianaTiles + 2560, 512},
+    {sZapDianaTiles + 3072, 512},
+    {sZapDianaTiles + 3584, 512},
+    {sZapDianaTiles + 4096, 512},
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ZapDiana = {
+    .tileTag = TAG_NONE,
+    .paletteTag = 0x1128,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .disableReflectionPaletteLoad = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sZapDianaFrames,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+
+static const u16 sZapDafnePalette[] = {
+    31775, 23454, 16124, 8760, 11731, 8595, 8561, 7470, 9515, 5355, 5289, 5254, 2116, 2081, 0, 0
+};
+static const u8 sZapDafneTiles[] ALIGNED(4) =
+    INCBIN_U8("graphics/zap/dafne.bin");
+
+static const struct SpriteFrameImage sZapDafneFrames[] = {
+    {sZapDafneTiles + 0, 512},
+    {sZapDafneTiles + 512, 512},
+    {sZapDafneTiles + 1024, 512},
+    {sZapDafneTiles + 1536, 512},
+    {sZapDafneTiles + 2048, 512},
+    {sZapDafneTiles + 2560, 512},
+    {sZapDafneTiles + 3072, 512},
+    {sZapDafneTiles + 3584, 512},
+    {sZapDafneTiles + 4096, 512},
+};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ZapDafne = {
+    .tileTag = TAG_NONE,
+    .paletteTag = 0x1129,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .disableReflectionPaletteLoad = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sZapDafneFrames,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

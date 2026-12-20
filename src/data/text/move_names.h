@@ -350,9 +350,18 @@ const u8 gMoveNames[MOVES_COUNT][MOVE_NAME_LENGTH + 1] =
     [MOVE_CALM_MIND] = _("CALM MIND"),
     [MOVE_LEAF_BLADE] = _("LEAF BLADE"),
     [MOVE_DRAGON_DANCE] = _("DRAGON DANCE"),
+
     [MOVE_ROCK_BLAST] = _("ROCK BLAST"),
     [MOVE_SHOCK_WAVE] = _("SHOCK WAVE"),
     [MOVE_WATER_PULSE] = _("WATER PULSE"),
     [MOVE_DOOM_DESIRE] = _("DOOM DESIRE"),
     [MOVE_PSYCHO_BOOST] = _("PSYCHO BOOST"),
+    [MOVE_HONE_CLAWS] = _("Unghiaguzze"),
+    [MOVE_VOLT_SWITCH] = _("Invertivolt"),
+    [MOVE_POWER_UP_PUNCH] = _("Crescipugno"),
+    [MOVE_DRAIN_PUNCH] = _("Assorbipugno"),
+    [MOVE_PLAY_ROUGH] = _("Carineria"),
+    [MOVE_PLASMA_FISTS] = _("Pugni Plasma"),
+    [MOVE_WILD_CHARGE] = _("Sprizzalampo"),
+    [MOVE_CLOSE_COMBAT] = _("Zuffa"),
 };

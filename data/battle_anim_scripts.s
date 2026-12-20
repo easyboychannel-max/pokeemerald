@@ -372,6 +372,14 @@ gBattleAnims_Moves::
 	.4byte Move_WATER_PULSE
 	.4byte Move_DOOM_DESIRE
 	.4byte Move_PSYCHO_BOOST
+	.4byte Move_SHARPEN
+	.4byte Move_SHOCK_WAVE
+	.4byte Move_MEGA_PUNCH
+	.4byte Move_DIZZY_PUNCH
+	.4byte Move_DOUBLE_SLAP
+	.4byte Move_THUNDER_PUNCH
+	.4byte Move_VOLT_TACKLE
+	.4byte Move_ARM_THRUST
 	.4byte Move_COUNT @ cannot be reached, because last move is Psycho Boost
 
 	.align 2

@@ -207,3 +207,88 @@ const u16 gMetatileAttributes_MysteryEventsHouse[] = INCBIN_U16("data/tilesets/s
 
 const u16 gMetatiles_UnionRoom[] = INCBIN_U16("data/tilesets/secondary/union_room/metatiles.bin");
 const u16 gMetatileAttributes_UnionRoom[] = INCBIN_U16("data/tilesets/secondary/union_room/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapVelmoraPrimary[] = INCBIN_U16("data/tilesets/primary/zap_velmora/metatiles.bin");
+const u16 gMetatileAttributes_ZapVelmoraPrimary[] = INCBIN_U16("data/tilesets/primary/zap_velmora/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapVelmoraSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_velmora/metatiles.bin");
+const u16 gMetatileAttributes_ZapVelmoraSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_velmora/metatile_attributes.bin");
+
+
+const u16 gMetatiles_ZapRoute1Primary[] = INCBIN_U16("data/tilesets/primary/zap_route1/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapRoute1Primary[] = INCBIN_U16("data/tilesets/primary/zap_route1/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapRoute1Secondary[] = INCBIN_U16("data/tilesets/secondary/zap_route1/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapRoute1Secondary[] = INCBIN_U16("data/tilesets/secondary/zap_route1/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapBoscoSudPrimary[] = INCBIN_U16("data/tilesets/primary/zap_bosco_sud/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapBoscoSudPrimary[] = INCBIN_U16("data/tilesets/primary/zap_bosco_sud/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapBoscoSudSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_bosco_sud/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapBoscoSudSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_bosco_sud/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapBoscoNordPrimary[] = INCBIN_U16("data/tilesets/primary/zap_bosco_nord/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapBoscoNordPrimary[] = INCBIN_U16("data/tilesets/primary/zap_bosco_nord/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapBoscoNordSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_bosco_nord/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapBoscoNordSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_bosco_nord/metatile_attributes.bin");
+
+
+const u16 gMetatiles_ZapCasaPrimary[] = INCBIN_U16("data/tilesets/primary/zap_casa/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapCasaPrimary[] = INCBIN_U16("data/tilesets/primary/zap_casa/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapCasaSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_casa/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapCasaSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_casa/metatile_attributes.bin");
+
+
+const u16 gMetatiles_ZapCameraPGPrimary[] = INCBIN_U16("data/tilesets/primary/zap_camera_pg/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapCameraPGPrimary[] = INCBIN_U16("data/tilesets/primary/zap_camera_pg/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapCameraPGSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_camera_pg/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapCameraPGSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_camera_pg/metatile_attributes.bin");
+
+
+const u16 gMetatiles_ZapCameraDianaPrimary[] = INCBIN_U16("data/tilesets/primary/zap_camera_diana/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapCameraDianaPrimary[] = INCBIN_U16("data/tilesets/primary/zap_camera_diana/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapCameraDianaSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_camera_diana/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapCameraDianaSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_camera_diana/metatile_attributes.bin");
+
+
+const u16 gMetatiles_ZapLaboratorioDianaPrimary[] = INCBIN_U16("data/tilesets/primary/zap_laboratorio_diana/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapLaboratorioDianaPrimary[] = INCBIN_U16("data/tilesets/primary/zap_laboratorio_diana/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapLaboratorioDianaSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_laboratorio_diana/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapLaboratorioDianaSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_laboratorio_diana/metatile_attributes.bin");
+
+
+const u16 gMetatiles_ZapCentroPrimary[] = INCBIN_U16("data/tilesets/primary/zap_centro/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapCentroPrimary[] = INCBIN_U16("data/tilesets/primary/zap_centro/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapCentroSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_centro/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapCentroSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_centro/metatile_attributes.bin");
+
+
+const u16 gMetatiles_ZapArenaPrimary[] = INCBIN_U16("data/tilesets/primary/zap_arena/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapArenaPrimary[] = INCBIN_U16("data/tilesets/primary/zap_arena/metatile_attributes.bin");
+
+const u16 gMetatiles_ZapArenaSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_arena/metatiles.bin");
+
+const u16 gMetatileAttributes_ZapArenaSecondary[] = INCBIN_U16("data/tilesets/secondary/zap_arena/metatile_attributes.bin");

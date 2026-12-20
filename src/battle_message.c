@@ -514,8 +514,18 @@ static const u8 sText_Trainer2WinText[];
 static const u8 sText_TwoInGameTrainersDefeated[];
 static const u8 sText_Trainer2LoseText[];
 
+static const u8 sText_ZapBond_KO[] = _("{B_DEF_NAME_WITH_PREFIX} resiste grazie\nal Legame con te!");
+static const u8 sText_ZapBond_DODGE[] = _("{B_DEF_NAME_WITH_PREFIX} schiva grazie\nal Legame con te!");
+static const u8 sText_ZapBond_PARALYSIS[] = _("{B_ATK_NAME_WITH_PREFIX} supera la\nparalisi grazie al Legame!");
+static const u8 sText_ZapBond_POISON[] = _("{B_ATK_NAME_WITH_PREFIX} supera il\nveleno grazie al Legame!");
+
 const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT - BATTLESTRINGS_TABLE_START] =
 {
+    [STRINGID_ZAP_BOND_KO - BATTLESTRINGS_TABLE_START] = sText_ZapBond_KO,
+    [STRINGID_ZAP_BOND_DODGE - BATTLESTRINGS_TABLE_START] = sText_ZapBond_DODGE,
+    [STRINGID_ZAP_BOND_PARALYSIS - BATTLESTRINGS_TABLE_START] = sText_ZapBond_PARALYSIS,
+    [STRINGID_ZAP_BOND_POISON - BATTLESTRINGS_TABLE_START] = sText_ZapBond_POISON,
+
     [STRINGID_TRAINER1LOSETEXT - BATTLESTRINGS_TABLE_START] = sText_Trainer1LoseText,
     [STRINGID_PKMNGAINEDEXP - BATTLESTRINGS_TABLE_START] = sText_PkmnGainedEXP,
     [STRINGID_PKMNGREWTOLV - BATTLESTRINGS_TABLE_START] = sText_PkmnGrewToLv,

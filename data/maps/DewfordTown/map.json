@@ -84,36 +84,36 @@
   ],
   "warp_events": [
     {
-      "x": 3,
-      "y": 3,
+      "x": 5,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_DEWFORD_TOWN_HALL",
       "dest_warp_id": "0"
     },
     {
-      "x": 2,
-      "y": 10,
+      "x": 9,
+      "y": 6,
       "elevation": 0,
       "dest_map": "MAP_DEWFORD_TOWN_POKEMON_CENTER_1F",
       "dest_warp_id": "0"
     },
     {
-      "x": 8,
-      "y": 17,
+      "x": 17,
+      "y": 6,
       "elevation": 0,
-      "dest_map": "MAP_VELMORA_GYM_RECEPTION",
+      "dest_map": "MAP_VELMORA_GYM_ARENA",
       "dest_warp_id": "0"
     },
     {
-      "x": 17,
-      "y": 14,
+      "x": 4,
+      "y": 11,
       "elevation": 0,
       "dest_map": "MAP_DEWFORD_TOWN_HOUSE1",
       "dest_warp_id": "0"
     },
     {
-      "x": 8,
-      "y": 8,
+      "x": 18,
+      "y": 11,
       "elevation": 0,
       "dest_map": "MAP_DEWFORD_TOWN_HOUSE2",
       "dest_warp_id": "0"

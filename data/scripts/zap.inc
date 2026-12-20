@@ -68,11 +68,10 @@ Zap_Arrive:
 	setvar VAR_UNUSED_0x404E, 5
 	setrespawn HEAL_LOCATION_DEWFORD_TOWN
 	additem ITEM_ORAN_BERRY, 1
-	msgbox Zap_Lost, MSGBOX_DEFAULT
-	closemessage
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
-	msgbox Zap_Glow, MSGBOX_DEFAULT
+	special ZapFlashIn
+	delay 20
+	special ZapFlashOut
+	delay 20
 	releaseall
 	end
 
@@ -82,7 +81,13 @@ Zap_Light::
 	goto_if_eq VAR_UNUSED_0x404E, 7, Zap_Second
 	goto_if_eq VAR_UNUSED_0x404E, 6, Zap_First
 	msgbox Zap_Ambush, MSGBOX_DEFAULT
-	special ZapAlly
+closemessage
+call Zap_Approach
+	msgbox Zap_Berry, MSGBOX_DEFAULT
+	removeitem ITEM_ORAN_BERRY, 1
+special ZapAlly
+closemessage
+call Zap_AllyPosition
 	setvar VAR_UNUSED_0x404E, 6
 Zap_First:
 	closemessage
@@ -100,20 +105,28 @@ Zap_Second:
 	goto_if_ne VAR_RESULT, 1, Zap_RetrySecond
 	msgbox Zap_Flee, MSGBOX_DEFAULT
 	closemessage
-	removeobject 2
-	removeobject 3
-	msgbox Zap_Berry, MSGBOX_DEFAULT
-	removeitem ITEM_ORAN_BERRY, 1
+applymovement 2, Zap_Recruit1Leave
+waitmovement 2
+removeobject 2
+applymovement 3, Zap_Recruit2Leave
+waitmovement 3
+removeobject 3
 	special HealPlayerParty
 	playfanfare MUS_EVOLVED
-	msgbox Zap_Bond, MSGBOX_DEFAULT
+msgbox Zap_Bond, MSGBOX_DEFAULT
+closemessage
+call Zap_BondMovement
+msgbox Zap_BondQuestion, MSGBOX_DEFAULT
+closemessage
+playmoncry SPECIES_ZERAORA, 0
+waitmoncry
+msgbox Zap_BondAccept, MSGBOX_DEFAULT
+msgbox Zap_BondJoined, MSGBOX_DEFAULT
 	waitfanfare
 	setflag FLAG_SYS_POKEMON_GET
+	removeobject 1
 	setflag FLAG_UNUSED_0x020
 	setvar VAR_UNUSED_0x404E, 1
-	removeobject 1
-	additem ITEM_POKE_BALL, 5
-	additem ITEM_POTION, 2
 	msgbox Zap_Return, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -130,38 +143,47 @@ Zap_Lost:
 Zap_Glow:
 	.string "Che luce era quella?\nViene da nord...\pSembra il verso di un Pokémon.\nDevo andare a controllare!$"
 Zap_Ambush:
-	.string "Recluta: Non puoi più scappare!\nSei una vera fortuna per noi.\p{PLAYER}: Lasciatelo stare!\pRecluta: Non hai nemmeno una\nPoké Ball. Che cosa vuoi fare?\pZeraora si alza e ti guarda.\p{PLAYER}: Vuoi combattere con me?\nD'accordo. Fidati di me!$"
+	.string "Recluta: Finalmente ti abbiamo\ntrovato!\pRecluta: Non lasciartelo scappare.\nIl capo lo vuole a tutti i costi!\p{PLAYER}: Ehi! Che cosa state\nfacendo?!\pRecluta: E tu chi saresti?\nNon sono affari tuoi. Vattene!\p{PLAYER}: Non me ne andrò\nlasciandovi maltrattare quel Pokémon!$"
 Zap_Challenge:
-	.string "Recluta: Come hai fatto?!\pSeconda recluta: Ora tocca a me!\pZeraora riprende fiato.\nÈ pronto per la seconda lotta!$"
+	.string "Recluta: Impossibile! Come può\nessere ancora così forte?!\pRecluta: Incapace! Lascia fare a me!$"
 Zap_Retry:
 	.string "Zeraora si rialza.\nRiproviamo insieme!$"
 Zap_Flee:
-	.string "Recluta: Ritiriamoci!\nQuel Pokémon sarà nostro!\p{PLAYER}: Non appartiene a nessuno!\nÈ libero di scegliere!$"
+	.string "Recluta: Maledizione!\nNon era questo il piano!\pRecluta: Ritiriamoci! Dobbiamo\ninformare il capo.\pRecluta: Non finisce qui.\nCi rivedremo!$"
 Zap_Berry:
-	.string "{PLAYER}: Ehi... aspetta!\nNon voglio farti del male.\pSei stanco, vero? Tieni.\nQuesta dovrebbe aiutarti.\pZeraora mangia la Baccarancia.\p{PLAYER}: Vuoi venire con me?\pZeraora: Zeraora!$"
+	.string "{PLAYER}: Sei ferito... Aspetta,\nforse ho qualcosa che può aiutarti.\pZeraora mangia la Baccarancia\ne recupera 10 PS!\p{PLAYER}: Va meglio?\pRecluta: Se vuoi metterti contro\nil Team Némoris, peggio per te!$"
 Zap_Bond:
-	.string "Zeraora si è unito alla squadra!\pTra voi è nato un legame speciale.$"
+.string "{PLAYER}: Finalmente se ne sono\nandati.\pAdesso sei libero. Cerca di stare\nattento, d'accordo?$"
+
+Zap_BondQuestion:
+.string "{PLAYER}: Eh? Perché mi segui?\pVuoi venire con me?$"
+
+Zap_BondAccept:
+.string "{PLAYER}: D'accordo!\nDa oggi saremo amici!$"
+
+Zap_BondJoined:
+.string "Zeraora si è unito alla tua\nsquadra!$"
 Zap_Return:
-	.string "Hai 5 Poké Ball e 2 Pozioni.\pVai a sud verso il Percorso 1.\nA Velmora ti aspetta Dafne!$"
+	.string "Vai a Velmora e parla con Dafne.$"
 
 Zap_WoodsExit::
 	goto_if_unset FLAG_UNUSED_0x020, Zap_Stay
-	warp MAP_ZAP_ROUTE1, 12, 3
+	warp MAP_ZAP_ROUTE1, 21, 7
 	waitstate
 	end
 Zap_Stay:
 	msgbox Zap_Glow, MSGBOX_AUTOCLOSE
 	end
 Zap_West::
-	warp MAP_DEWFORD_TOWN, 13, 11
+	warp MAP_DEWFORD_TOWN, 22, 8
 	waitstate
 	end
 Zap_South::
-	warp MAP_DEWFORD_TOWN, 7, 5
+	warp MAP_DEWFORD_TOWN, 12, 1
 	waitstate
 	end
 Zap_East::
-	warp MAP_ZAP_ROUTE1, 12, 16
+	warp MAP_ZAP_ROUTE1, 1, 8
 	waitstate
 	end
 Zap_North::
@@ -169,7 +191,7 @@ Zap_North::
 	waitstate
 	end
 Zap_Forest::
-	warp MAP_VELMORA_WOODS, 12, 16
+	warp MAP_ZAP_BOSCO_SUD, 13, 17
 	waitstate
 	end
 Zap_Volcano::
@@ -266,7 +288,7 @@ Zap_Leader::
 	lock
 	faceplayer
 	goto_if_ne VAR_UNUSED_0x404E, 3, Zap_NotReady
-	goto_if_set FLAG_BADGE01_GET, Zap_Gible
+	goto_if_set FLAG_UNUSED_0x026, Zap_Gible
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, 0, Zap_Two
 	msgbox Zap_Ready, MSGBOX_YESNO
@@ -275,11 +297,9 @@ Zap_Leader::
 	special ZapDuel
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, 1, Zap_Rematch
-	setflag FLAG_BADGE01_GET
-	playfanfare MUS_OBTAIN_BADGE
-	msgbox Zap_Badge, MSGBOX_DEFAULT
-	waitfanfare
-Zap_Gible:
+	setflag FLAG_UNUSED_0x026
+		msgbox Zap_Badge, MSGBOX_DEFAULT
+	Zap_Gible:
 	goto_if_set FLAG_UNUSED_0x025, Zap_Complete
 	getpartysize
 	goto_if_ge VAR_RESULT, 6, Zap_Full
@@ -322,3 +342,212 @@ Zap_TrainerDefeat:
 	.string "Bella lotta! Hai vinto tu.$"
 Zap_TrainerAfter:
 	.string "Buon viaggio! Ci vediamo a Velmora.$"
+
+Zap_BoscoNord::
+	warp MAP_VELMORA_WOODS, 15, 19
+	waitstate
+	end
+
+Zap_BoscoSud::
+	warp MAP_ZAP_BOSCO_SUD, 20, 1
+	waitstate
+	end
+
+
+Zap_Recruit1Leave:
+walk_up
+walk_right
+walk_right
+walk_up
+walk_up
+step_end
+
+Zap_Recruit2Leave:
+walk_up
+walk_left
+walk_up
+walk_up
+step_end
+
+
+Zap_Approach:
+getplayerxy VAR_0x8004, VAR_0x8005
+goto_if_ne VAR_0x8005, 8, Zap_ApproachEnd
+	goto_if_eq VAR_0x8004, 20, Zap_Approach20
+	goto_if_eq VAR_0x8004, 21, Zap_Approach21
+	goto_if_eq VAR_0x8004, 22, Zap_Approach22
+	goto_if_eq VAR_0x8004, 23, Zap_Approach23
+	goto_if_eq VAR_0x8004, 24, Zap_Approach24
+	goto_if_eq VAR_0x8004, 25, Zap_Approach25
+	return
+
+Zap_ApproachEnd:
+	return
+
+Zap_Approach20:
+applymovement LOCALID_PLAYER, Zap_Path20
+waitmovement LOCALID_PLAYER
+return
+
+Zap_Approach21:
+applymovement LOCALID_PLAYER, Zap_Path21
+waitmovement LOCALID_PLAYER
+return
+
+Zap_Approach22:
+applymovement LOCALID_PLAYER, Zap_Path22
+waitmovement LOCALID_PLAYER
+return
+
+Zap_Approach23:
+applymovement LOCALID_PLAYER, Zap_Path23
+waitmovement LOCALID_PLAYER
+return
+
+Zap_Approach24:
+applymovement LOCALID_PLAYER, Zap_Path24
+waitmovement LOCALID_PLAYER
+return
+
+Zap_Approach25:
+applymovement LOCALID_PLAYER, Zap_Path25
+waitmovement LOCALID_PLAYER
+return
+
+Zap_Path20:
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+Zap_Path21:
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+Zap_Path22:
+	walk_right
+	walk_right
+	walk_up
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+Zap_Path23:
+	walk_right
+	walk_up
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+Zap_Path24:
+	walk_up
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+Zap_Path25:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	face_left
+	step_end
+
+
+Zap_AllyPosition:
+getplayerxy VAR_0x8004, VAR_0x8005
+goto_if_ne VAR_0x8004, 23, Zap_PositionEnd
+goto_if_ne VAR_0x8005, 4, Zap_PositionEnd
+applymovement LOCALID_PLAYER, Zap_PlayerMakeRoom
+waitmovement LOCALID_PLAYER
+applymovement 1, Zap_ZeraoraJoinSide
+waitmovement 1
+Zap_PositionEnd:
+return
+
+Zap_PlayerMakeRoom:
+walk_right
+walk_right
+face_down
+step_end
+
+Zap_ZeraoraJoinSide:
+walk_right
+walk_right
+face_down
+step_end
+
+Zap_BondMovement:
+getplayerxy VAR_0x8004, VAR_0x8005
+goto_if_ne VAR_0x8004, 25, Zap_BondMovementEnd
+goto_if_ne VAR_0x8005, 4, Zap_BondMovementEnd
+applymovement LOCALID_PLAYER, Zap_PlayerLeave
+waitmovement LOCALID_PLAYER
+applymovement 1, Zap_ZeraoraFollow
+waitmovement 1
+Zap_BondMovementEnd:
+return
+
+Zap_PlayerLeave:
+walk_down
+walk_down
+walk_down
+face_up
+step_end
+
+Zap_ZeraoraFollow:
+walk_right
+walk_down
+walk_down
+face_down
+step_end
+
+
+Zap_ZeraoraClearPath:
+walk_left
+walk_left
+walk_left
+step_end
+
+Zap_ZeraoraReturnSide:
+walk_right
+walk_right
+walk_right
+face_down
+step_end

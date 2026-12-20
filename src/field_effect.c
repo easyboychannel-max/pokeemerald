@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/maps.h"
 #include "decompress.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
@@ -1007,6 +1008,14 @@ void MultiplyPaletteRGBComponents(u16 i, u8 r, u8 g, u8 b)
 // Sprite data for SpriteCB_PokeballGlow
 #define sEffectSpriteId data[0]
 
+static bool8 ZapIsVelmoraCenter(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup
+        == MAP_GROUP(MAP_DEWFORD_TOWN_POKEMON_CENTER_1F)
+        && gSaveBlock1Ptr->location.mapNum
+        == MAP_NUM(MAP_DEWFORD_TOWN_POKEMON_CENTER_1F);
+}
+
 bool8 FldEff_PokecenterHeal(void)
 {
     u8 nPokemon;
@@ -1019,6 +1028,18 @@ bool8 FldEff_PokecenterHeal(void)
     task->tFirstBallY = 36;
     task->tMonitorX = 124;
     task->tMonitorY = 24;
+    if (ZapIsVelmoraCenter())
+    {
+        s16 x, y;
+        GetMapCoordsFromSpritePos(14, 12, &x, &y);
+        task->tFirstBallX = x + gSpriteCoordOffsetX + 4;
+        task->tFirstBallY = y + gSpriteCoordOffsetY + 4;
+
+        GetMapCoordsFromSpritePos(15, 9, &x, &y);
+        task->tMonitorX = x + gSpriteCoordOffsetX + 8;
+        task->tMonitorY = y + gSpriteCoordOffsetY + 8;
+    }
+
     return FALSE;
 }
 
@@ -1148,7 +1169,7 @@ static void PokeballGlowEffect_PlaceBalls(struct Sprite *sprite)
     if (sprite->sTimer == 0 || (--sprite->sTimer) == 0)
     {
         sprite->sTimer = 25;
-        spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokeballGlow, sPokeballCoordOffsets[sprite->sCounter].x + sprite->x2, sPokeballCoordOffsets[sprite->sCounter].y + sprite->y2, 0);
+        spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokeballGlow, ((ZapIsVelmoraCenter() && sprite->sPlayHealSe) ? sprite->sCounter * 8 : sPokeballCoordOffsets[sprite->sCounter].x) + sprite->x2, ((ZapIsVelmoraCenter() && sprite->sPlayHealSe) ? 0 : sPokeballCoordOffsets[sprite->sCounter].y) + sprite->y2, 0);
         gSprites[spriteId].oam.priority = 2;
         gSprites[spriteId].sEffectSpriteId = sprite->sSpriteId;
         sprite->sCounter++;

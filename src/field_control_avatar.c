@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/maps.h"
 #include "battle_setup.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -296,6 +297,21 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
 
         // Look for an object event on the other side of the counter.
         objectEventId = GetObjectEventIdByPosition(position->x + gDirectionToVectors[direction].x, position->y + gDirectionToVectors[direction].y, position->elevation);
+        if (objectEventId == OBJECT_EVENTS_COUNT
+            && gSaveBlock1Ptr->location.mapGroup
+                == MAP_GROUP(MAP_DEWFORD_TOWN_POKEMON_CENTER_1F)
+            && gSaveBlock1Ptr->location.mapNum
+                == MAP_NUM(MAP_DEWFORD_TOWN_POKEMON_CENTER_1F)
+            && position->x == 9 + MAP_OFFSET
+            && position->y == 5 + MAP_OFFSET
+            && direction == DIR_NORTH)
+        {
+            objectEventId = GetObjectEventIdByPosition(
+                position->x - 1,
+                position->y - 1,
+                position->elevation);
+        }
+
         if (objectEventId == OBJECT_EVENTS_COUNT || gObjectEvents[objectEventId].localId == LOCALID_PLAYER)
             return NULL;
     }

@@ -1264,3 +1264,13 @@ static void Task_EnableScriptAfterMusicFade(u8 taskId)
         ScriptContext_Enable();
     }
 }
+
+void ZapFlashIn(void)
+{
+    BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 8, RGB(31,31,0));
+}
+
+void ZapFlashOut(void)
+{
+    BeginNormalPaletteFade(0xFFFFFFFF, 0, 8, 0, RGB(31,31,0));
+}

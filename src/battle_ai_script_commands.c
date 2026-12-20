@@ -85,6 +85,8 @@ static void Cmd_if_user_has_attacking_move(void);
 static void Cmd_if_user_has_no_attacking_moves(void);
 static void Cmd_get_turn_count(void);
 static void Cmd_get_type(void);
+static void Cmd_if_target_has_category(void);
+static void Cmd_get_move_category_from_result(void);
 static void Cmd_get_considered_move_power(void);
 static void Cmd_get_how_powerful_move_is(void);
 static void Cmd_get_last_used_battler_move(void);
@@ -258,6 +260,8 @@ static const BattleAICmdFunc sBattleAICmdTable[] =
     Cmd_check_ability,                              // 0x60
     Cmd_if_flash_fired,                             // 0x61
     Cmd_if_holds_item,                              // 0x62
+    Cmd_if_target_has_category,
+    Cmd_get_move_category_from_result,
 };
 
 // For the purposes of determining the most powerful move in a moveset, these
@@ -2305,4 +2309,26 @@ static bool8 AIStackPop(void)
     {
         return FALSE;
     }
+}
+
+static void Cmd_if_target_has_category(void)
+{
+    s32 i;
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u16 move = BATTLE_HISTORY->usedMoves[gBattlerTarget].moves[i];
+        if (move != MOVE_NONE && move < MOVES_COUNT && gBattleMoves[move].category == gAIScriptPtr[1])
+        {
+            gAIScriptPtr = T1_READ_PTR(gAIScriptPtr + 2);
+            return;
+        }
+    }
+    gAIScriptPtr += 6;
+}
+
+static void Cmd_get_move_category_from_result(void)
+{
+    u32 move = AI_THINKING_STRUCT->funcResult;
+    AI_THINKING_STRUCT->funcResult = move < MOVES_COUNT ? gBattleMoves[move].category : 0;
+    gAIScriptPtr++;
 }

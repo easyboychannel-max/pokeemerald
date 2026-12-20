@@ -654,10 +654,10 @@
     {
       "id": "LAYOUT_DEWFORD_TOWN_HALL",
       "name": "DewfordTown_Hall_Layout",
-      "width": 17,
-      "height": 9,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_GenericBuilding",
+      "width": 18,
+      "height": 12,
+      "primary_tileset": "gTileset_ZapCasaPrimary",
+      "secondary_tileset": "gTileset_ZapCasaSecondary",
       "border_filepath": "data/layouts/DewfordTown_Hall/border.bin",
       "blockdata_filepath": "data/layouts/DewfordTown_Hall/map.bin"
     },
@@ -4436,8 +4436,8 @@
       "name": "VelmoraGymArena_Layout",
       "width": 18,
       "height": 12,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_VelmoraGym",
+      "primary_tileset": "gTileset_ZapArenaPrimary",
+      "secondary_tileset": "gTileset_ZapArenaSecondary",
       "border_filepath": "data/layouts/VelmoraGymArena/border.bin",
       "blockdata_filepath": "data/layouts/VelmoraGymArena/map.bin"
     },
@@ -4490,6 +4490,46 @@
       "secondary_tileset": "gTileset_ZapBoscoSudSecondary",
       "border_filepath": "data/layouts/ZapBoscoSud/border.bin",
       "blockdata_filepath": "data/layouts/ZapBoscoSud/map.bin"
+    },
+    {
+      "id": "LAYOUT_VELMORA_CAMERA_PROTAGONISTA",
+      "name": "VelmoraCameraProtagonista_Layout",
+      "width": 18,
+      "height": 12,
+      "primary_tileset": "gTileset_ZapCameraPGPrimary",
+      "secondary_tileset": "gTileset_ZapCameraPGSecondary",
+      "border_filepath": "data/layouts/VelmoraCameraProtagonista/border.bin",
+      "blockdata_filepath": "data/layouts/VelmoraCameraProtagonista/map.bin"
+    },
+    {
+      "id": "LAYOUT_VELMORA_CAMERA_DIANA",
+      "name": "VelmoraCameraDiana_Layout",
+      "width": 18,
+      "height": 12,
+      "primary_tileset": "gTileset_ZapCameraDianaPrimary",
+      "secondary_tileset": "gTileset_ZapCameraDianaSecondary",
+      "border_filepath": "data/layouts/VelmoraCameraDiana/border.bin",
+      "blockdata_filepath": "data/layouts/VelmoraCameraDiana/map.bin"
+    },
+    {
+      "id": "LAYOUT_VELMORA_LABORATORIO_DIANA",
+      "name": "VelmoraLaboratorioDiana_Layout",
+      "width": 18,
+      "height": 12,
+      "primary_tileset": "gTileset_ZapLaboratorioDianaPrimary",
+      "secondary_tileset": "gTileset_ZapLaboratorioDianaSecondary",
+      "border_filepath": "data/layouts/VelmoraLaboratorioDiana/border.bin",
+      "blockdata_filepath": "data/layouts/VelmoraLaboratorioDiana/map.bin"
+    },
+    {
+      "id": "LAYOUT_ZAP_CENTRO",
+      "name": "ZapCentro_Layout",
+      "width": 18,
+      "height": 12,
+      "primary_tileset": "gTileset_ZapCentroPrimary",
+      "secondary_tileset": "gTileset_ZapCentroSecondary",
+      "border_filepath": "data/layouts/ZapCentro/border.bin",
+      "blockdata_filepath": "data/layouts/ZapCentro/map.bin"
     }
   ]
 }

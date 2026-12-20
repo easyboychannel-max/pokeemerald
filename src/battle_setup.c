@@ -1900,11 +1900,26 @@ void ZapAlly(void)
         return;
     CreateMonWithNature(&gPlayerParty[0], SPECIES_ZERAORA, 5, 31, NATURE_ADAMANT);
     SetMonData(&gPlayerParty[0], MON_DATA_SPATK_IV, &special);
+    {
+        u8 zapBond = GetMonData(&gPlayerParty[0], MON_DATA_UNUSED_RIBBONS) | 1;
+        SetMonData(&gPlayerParty[0], MON_DATA_UNUSED_RIBBONS, &zapBond);
+    }
+
     SetMonMoveSlot(&gPlayerParty[0], MOVE_QUICK_ATTACK, 0);
-    SetMonMoveSlot(&gPlayerParty[0], MOVE_LEER, 1);
-    SetMonMoveSlot(&gPlayerParty[0], MOVE_THUNDER_SHOCK, 2);
-    SetMonMoveSlot(&gPlayerParty[0], MOVE_SCRATCH, 3);
+    SetMonMoveSlot(&gPlayerParty[0], MOVE_HONE_CLAWS, 1);
+    SetMonMoveSlot(&gPlayerParty[0], MOVE_NONE, 2);
+    SetMonMoveSlot(&gPlayerParty[0], MOVE_NONE, 3);
     CalculateMonStats(&gPlayerParty[0]);
+    {
+        u16 maxHP = GetMonData(&gPlayerParty[0], MON_DATA_MAX_HP);
+        u16 hp = maxHP > 10 ? maxHP - 10 : 1;
+        SetMonData(&gPlayerParty[0], MON_DATA_HP, &hp);
+        hp += 10;
+        if (hp > maxHP)
+            hp = maxHP;
+        SetMonData(&gPlayerParty[0], MON_DATA_HP, &hp);
+    }
+
     CalculatePlayerPartyCount();
 }
 
@@ -1935,15 +1950,29 @@ void ZapGift(void)
 {
     struct Pokemon mon;
     u32 pid, ot = T1_READ_32(gSaveBlock2Ptr->playerTrainerId);
-    if (!FlagGet(FLAG_BADGE01_GET) || FlagGet(FLAG_UNUSED_0x025) || CalculatePlayerPartyCount() >= PARTY_SIZE)
+    if (!FlagGet(FLAG_UNUSED_0x026) || FlagGet(FLAG_UNUSED_0x025) || CalculatePlayerPartyCount() >= PARTY_SIZE)
         return;
     do
     {
         u16 lo = Random();
-        u16 hi = lo ^ ot ^ (ot >> 16) ^ (Random() & 7);
+        u16 hi = lo ^ ot ^ (ot >> 16) ^ (8 + (Random() & 7));
         pid = ((u32)hi << 16) | lo;
     } while (GetNatureFromPersonality(pid) != NATURE_JOLLY);
-    CreateMon(&mon, SPECIES_GIBLE, 15, USE_RANDOM_IVS, TRUE, pid, OT_ID_PLAYER_ID, 0);
+    CreateMon(&mon, SPECIES_GIBLE_DRENASTIA, 15, USE_RANDOM_IVS, TRUE, pid, OT_ID_PLAYER_ID, 0);
+    {
+        u8 zapBond = GetMonData(&mon, MON_DATA_UNUSED_RIBBONS) | 1;
+        SetMonData(&mon, MON_DATA_UNUSED_RIBBONS, &zapBond);
+    }
+    {
+        u8 iv = 31;
+        SetMonData(&mon, MON_DATA_HP_IV, &iv);
+        SetMonData(&mon, MON_DATA_ATK_IV, &iv);
+        SetMonData(&mon, MON_DATA_DEF_IV, &iv);
+        SetMonData(&mon, MON_DATA_SPEED_IV, &iv);
+        SetMonData(&mon, MON_DATA_SPDEF_IV, &iv);
+        CalculateMonStats(&mon);
+    }
+
     GiveMonToPlayer(&mon);
     FlagSet(FLAG_UNUSED_0x025);
 }

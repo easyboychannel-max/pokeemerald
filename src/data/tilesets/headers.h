@@ -838,3 +838,210 @@ const struct Tileset gTileset_VelmoraGym =
     .metatileAttributes = gMetatileAttributes_GenericBuilding,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_ZapVelmoraPrimary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapVelmoraPrimary,
+    .palettes = gTilesetPalettes_ZapVelmoraPrimary,
+    .metatiles = gMetatiles_ZapVelmoraPrimary,
+    .metatileAttributes = gMetatileAttributes_ZapVelmoraPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapVelmoraSecondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapVelmoraSecondary,
+    .palettes = gTilesetPalettes_ZapVelmoraSecondary,
+    .metatiles = gMetatiles_ZapVelmoraSecondary,
+    .metatileAttributes = gMetatileAttributes_ZapVelmoraSecondary,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_ZapRoute1Primary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapRoute1Primary,
+    .palettes = gTilesetPalettes_ZapRoute1Primary,
+    .metatiles = gMetatiles_ZapRoute1Primary,
+    .metatileAttributes = gMetatileAttributes_ZapRoute1Primary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapRoute1Secondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapRoute1Secondary,
+    .palettes = gTilesetPalettes_ZapRoute1Secondary,
+    .metatiles = gMetatiles_ZapRoute1Secondary,
+    .metatileAttributes = gMetatileAttributes_ZapRoute1Secondary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapBoscoSudPrimary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapBoscoSudPrimary,
+    .palettes = gTilesetPalettes_ZapBoscoSudPrimary,
+    .metatiles = gMetatiles_ZapBoscoSudPrimary,
+    .metatileAttributes = gMetatileAttributes_ZapBoscoSudPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapBoscoSudSecondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapBoscoSudSecondary,
+    .palettes = gTilesetPalettes_ZapBoscoSudSecondary,
+    .metatiles = gMetatiles_ZapBoscoSudSecondary,
+    .metatileAttributes = gMetatileAttributes_ZapBoscoSudSecondary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapBoscoNordPrimary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapBoscoNordPrimary,
+    .palettes = gTilesetPalettes_ZapBoscoNordPrimary,
+    .metatiles = gMetatiles_ZapBoscoNordPrimary,
+    .metatileAttributes = gMetatileAttributes_ZapBoscoNordPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapBoscoNordSecondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapBoscoNordSecondary,
+    .palettes = gTilesetPalettes_ZapBoscoNordSecondary,
+    .metatiles = gMetatiles_ZapBoscoNordSecondary,
+    .metatileAttributes = gMetatileAttributes_ZapBoscoNordSecondary,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_ZapCasaPrimary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapCasaPrimary,
+    .palettes = gTilesetPalettes_ZapCasaPrimary,
+    .metatiles = gMetatiles_ZapCasaPrimary,
+    .metatileAttributes = gMetatileAttributes_ZapCasaPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapCasaSecondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapCasaSecondary,
+    .palettes = gTilesetPalettes_ZapCasaSecondary,
+    .metatiles = gMetatiles_ZapCasaSecondary,
+    .metatileAttributes = gMetatileAttributes_ZapCasaSecondary,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_ZapCameraPGPrimary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapCameraPGPrimary,
+    .palettes = gTilesetPalettes_ZapCameraPGPrimary,
+    .metatiles = gMetatiles_ZapCameraPGPrimary,
+    .metatileAttributes = gMetatileAttributes_ZapCameraPGPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapCameraPGSecondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapCameraPGSecondary,
+    .palettes = gTilesetPalettes_ZapCameraPGSecondary,
+    .metatiles = gMetatiles_ZapCameraPGSecondary,
+    .metatileAttributes = gMetatileAttributes_ZapCameraPGSecondary,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_ZapCameraDianaPrimary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapCameraDianaPrimary,
+    .palettes = gTilesetPalettes_ZapCameraDianaPrimary,
+    .metatiles = gMetatiles_ZapCameraDianaPrimary,
+    .metatileAttributes = gMetatileAttributes_ZapCameraDianaPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapCameraDianaSecondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapCameraDianaSecondary,
+    .palettes = gTilesetPalettes_ZapCameraDianaSecondary,
+    .metatiles = gMetatiles_ZapCameraDianaSecondary,
+    .metatileAttributes = gMetatileAttributes_ZapCameraDianaSecondary,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_ZapLaboratorioDianaPrimary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapLaboratorioDianaPrimary,
+    .palettes = gTilesetPalettes_ZapLaboratorioDianaPrimary,
+    .metatiles = gMetatiles_ZapLaboratorioDianaPrimary,
+    .metatileAttributes = gMetatileAttributes_ZapLaboratorioDianaPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapLaboratorioDianaSecondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapLaboratorioDianaSecondary,
+    .palettes = gTilesetPalettes_ZapLaboratorioDianaSecondary,
+    .metatiles = gMetatiles_ZapLaboratorioDianaSecondary,
+    .metatileAttributes = gMetatileAttributes_ZapLaboratorioDianaSecondary,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_ZapCentroPrimary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapCentroPrimary,
+    .palettes = gTilesetPalettes_ZapCentroPrimary,
+    .metatiles = gMetatiles_ZapCentroPrimary,
+    .metatileAttributes = gMetatileAttributes_ZapCentroPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapCentroSecondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapCentroSecondary,
+    .palettes = gTilesetPalettes_ZapCentroSecondary,
+    .metatiles = gMetatiles_ZapCentroSecondary,
+    .metatileAttributes = gMetatileAttributes_ZapCentroSecondary,
+    .callback = NULL,
+};
+
+
+const struct Tileset gTileset_ZapArenaPrimary = {
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ZapArenaPrimary,
+    .palettes = gTilesetPalettes_ZapArenaPrimary,
+    .metatiles = gMetatiles_ZapArenaPrimary,
+    .metatileAttributes = gMetatileAttributes_ZapArenaPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ZapArenaSecondary = {
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ZapArenaSecondary,
+    .palettes = gTilesetPalettes_ZapArenaSecondary,
+    .metatiles = gMetatiles_ZapArenaSecondary,
+    .metatileAttributes = gMetatileAttributes_ZapArenaSecondary,
+    .callback = NULL,
+};

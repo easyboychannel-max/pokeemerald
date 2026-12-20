@@ -40,7 +40,7 @@
       "x": 6,
       "y": 3,
       "elevation": 3,
-      "dest_map": "MAP_VELMORA_GYM_RECEPTION",
+      "dest_map": "MAP_VELMORA_GYM_ELEVATOR",
       "dest_warp_id": "0"
     }
   ],

@@ -357,7 +357,16 @@
 #define MOVE_DOOM_DESIRE 353
 #define MOVE_PSYCHO_BOOST 354
 
-#define MOVES_COUNT 355
+#define MOVE_HONE_CLAWS 355
+#define MOVE_VOLT_SWITCH 356
+#define MOVE_POWER_UP_PUNCH 357
+#define MOVE_DRAIN_PUNCH 358
+#define MOVE_PLAY_ROUGH 359
+#define MOVE_PLASMA_FISTS 360
+#define MOVE_WILD_CHARGE 361
+#define MOVE_CLOSE_COMBAT 362
+
+#define MOVES_COUNT 363
 
 // Used for checks for moves affected by Disable, Mimic, etc.
 #define MOVE_UNAVAILABLE 0xFFFF

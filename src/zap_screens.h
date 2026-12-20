@@ -25,9 +25,13 @@ static void ZapCanvas(const u16 *image)
     SetGpuReg(REG_OFFSET_BG2Y_L, 0);
     SetGpuReg(REG_OFFSET_BG2Y_H, 0);
     if (image)
+    {
         DmaCopy32(3, image, (void *)VRAM, 240*160*2);
+    }
     else
+    {
         DmaFill32(3, 0, (void *)VRAM, 240*160*2);
+    }
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_3 | DISPCNT_BG2_ON);
     sZapTick = 0;
 }

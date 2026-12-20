@@ -1,3 +1,6 @@
+extern const u32 gTrainerBackPicPalette_ZapBrendan[];
+extern const u32 gTrainerBackPicPalette_ZapMay[];
+
 const struct MonCoords gTrainerBackPicCoords[] =
 {
     [TRAINER_BACK_PIC_BRENDAN] = {.size = 8, .y_offset = 4},
@@ -61,8 +64,8 @@ const struct CompressedSpriteSheet gTrainerBackPicTable[] =
 
 const struct CompressedSpritePalette gTrainerBackPicPaletteTable[] =
 {
-    TRAINER_BACK_PAL(BRENDAN, gTrainerPalette_Brendan),
-    TRAINER_BACK_PAL(MAY, gTrainerPalette_May),
+    TRAINER_BACK_PAL(BRENDAN, gTrainerBackPicPalette_ZapBrendan),
+    TRAINER_BACK_PAL(MAY, gTrainerBackPicPalette_ZapMay),
     TRAINER_BACK_PAL(RED, gTrainerBackPicPalette_Red),
     TRAINER_BACK_PAL(LEAF, gTrainerBackPicPalette_Leaf),
     TRAINER_BACK_PAL(RUBY_SAPPHIRE_BRENDAN, gTrainerPalette_RubySapphireBrendan),

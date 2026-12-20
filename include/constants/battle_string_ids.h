@@ -379,7 +379,11 @@
 #define STRINGID_TRAINER1WINTEXT            379
 #define STRINGID_TRAINER2WINTEXT            380
 
-#define BATTLESTRINGS_COUNT                 381
+#define STRINGID_ZAP_BOND_KO 381
+#define STRINGID_ZAP_BOND_DODGE 382
+#define STRINGID_ZAP_BOND_PARALYSIS 383
+#define STRINGID_ZAP_BOND_POISON 384
+#define BATTLESTRINGS_COUNT 385
 
 // This is the string id that gBattleStringsTable starts with.
 // String ids before this (e.g. STRINGID_INTROMSG) are not in the table,

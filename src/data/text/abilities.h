@@ -77,6 +77,10 @@ static const u8 sShellArmorDescription[] = _("Blocks critical hits.");
 static const u8 sCacophonyDescription[] = _("Elettro +10%, forte su Terra.");
 static const u8 sAirLockDescription[] = _("Negates weather effects.");
 
+static const u8 sZapPELLEDURADesc[] = _("Riduce i danni superefficaci.");
+static const u8 sZapAURADRAGODesc[] = _("Potenzia le mosse Drago.");
+static const u8 sZapAURADRAGO_PLUSDesc[] = _("Potenzia il potere del Drago.");
+
 const u8 gAbilityNames[ABILITIES_COUNT][ABILITY_NAME_LENGTH + 1] =
 {
     [ABILITY_NONE] = _("-------"),
@@ -157,6 +161,9 @@ const u8 gAbilityNames[ABILITIES_COUNT][ABILITY_NAME_LENGTH + 1] =
     [ABILITY_SHELL_ARMOR] = _("SHELL ARMOR"),
     [ABILITY_CACOPHONY] = _("Superplasma"),
     [ABILITY_AIR_LOCK] = _("AIR LOCK"),
+    [ABILITY_AURADRAGO_PLUS] = _("Auradrago+"),
+    [ABILITY_AURADRAGO] = _("Auradrago"),
+    [ABILITY_PELLEDURA] = _("Pelledura"),
 };
 
 const u8 *const gAbilityDescriptionPointers[ABILITIES_COUNT] =
@@ -239,4 +246,7 @@ const u8 *const gAbilityDescriptionPointers[ABILITIES_COUNT] =
     [ABILITY_SHELL_ARMOR] = sShellArmorDescription,
     [ABILITY_CACOPHONY] = sCacophonyDescription,
     [ABILITY_AIR_LOCK] = sAirLockDescription,
+    [ABILITY_AURADRAGO_PLUS] = sZapAURADRAGO_PLUSDesc,
+    [ABILITY_AURADRAGO] = sZapAURADRAGODesc,
+    [ABILITY_PELLEDURA] = sZapPELLEDURADesc,
 };

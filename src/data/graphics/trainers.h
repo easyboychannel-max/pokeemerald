@@ -212,10 +212,10 @@ const u32 gTrainerFrontPic_Wally[] = INCGFX_U32("graphics/trainers/front_pics/wa
 const u32 gTrainerPalette_Wally[] = INCGFX_U32("graphics/trainers/palettes/wally.pal", ".gbapal.lz");
 
 const u32 gTrainerFrontPic_Brendan[] = INCGFX_U32("graphics/trainers/front_pics/brendan.png", ".4bpp.lz");
-const u32 gTrainerPalette_Brendan[] = INCGFX_U32("graphics/trainers/palettes/brendan.pal", ".gbapal.lz");
+const u32 gTrainerPalette_Brendan[] = INCGFX_U32("graphics/trainers/palettes/zap_front_brendan.pal", ".gbapal.lz");
 
 const u32 gTrainerFrontPic_May[] = INCGFX_U32("graphics/trainers/front_pics/may.png", ".4bpp.lz");
-const u32 gTrainerPalette_May[] = INCGFX_U32("graphics/trainers/palettes/may.pal", ".gbapal.lz");
+const u32 gTrainerPalette_May[] = INCGFX_U32("graphics/trainers/palettes/zap_front_may.pal", ".gbapal.lz");
 
 const u32 gTrainerFrontPic_BugCatcher[] = INCGFX_U32("graphics/trainers/front_pics/bug_catcher.png", ".4bpp.lz");
 const u32 gTrainerPalette_BugCatcher[] = INCGFX_U32("graphics/trainers/front_pics/bug_catcher.png", ".gbapal.lz");
@@ -288,3 +288,7 @@ const u8 gTrainerBackPic_Steven[] = INCGFX_U8("graphics/trainers/back_pics/steve
 
 const u32 gTrainerBackPicPalette_Red[] = INCGFX_U32("graphics/trainers/back_pics/red.png", ".gbapal.lz");
 const u32 gTrainerBackPicPalette_Leaf[] = INCGFX_U32("graphics/trainers/back_pics/leaf.png", ".gbapal.lz");
+
+const u32 gTrainerBackPicPalette_ZapBrendan[] = INCGFX_U32("graphics/trainers/palettes/zap_back_brendan.pal", ".gbapal.lz");
+
+const u32 gTrainerBackPicPalette_ZapMay[] = INCGFX_U32("graphics/trainers/palettes/zap_back_may.pal", ".gbapal.lz");
