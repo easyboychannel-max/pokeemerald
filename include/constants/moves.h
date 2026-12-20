@@ -366,7 +366,13 @@
 #define MOVE_WILD_CHARGE 361
 #define MOVE_CLOSE_COMBAT 362
 
-#define MOVES_COUNT 363
+#define MOVE_FAIRY_WIND 363
+#define MOVE_DISARMING_VOICE 364
+#define MOVE_DRAINING_KISS 365
+#define MOVE_DAZZLING_GLEAM 366
+#define MOVE_MOONBLAST 367
+#define MOVE_BABY_DOLL_EYES 368
+#define MOVES_COUNT 369
 
 // Used for checks for moves affected by Disable, Mimic, etc.
 #define MOVE_UNAVAILABLE 0xFFFF

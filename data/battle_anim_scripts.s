@@ -380,6 +380,13 @@ gBattleAnims_Moves::
 	.4byte Move_THUNDER_PUNCH
 	.4byte Move_VOLT_TACKLE
 	.4byte Move_ARM_THRUST
+	.4byte Move_SWIFT
+	.4byte Move_SWIFT
+	.4byte Move_ABSORB
+	.4byte Move_SWIFT
+	.4byte Move_SWIFT
+	.4byte Move_CHARM
+
 	.4byte Move_COUNT @ cannot be reached, because last move is Psycho Boost
 
 	.align 2

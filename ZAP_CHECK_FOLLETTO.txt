@@ -1,0 +1,174 @@
+sed -n '/=== ANIMAZIONI ===/,$p' ZAP_CHECK_FOLLETTO.txt
+sed -n '/=== ANIMAZIONI ===/,$p' ZAP_CHECK_FOLLETTO.txt
+]633;E;echo "=== MOSSE ===";73fd4c4e-f4f6-499f-acee-88cbf21d51e5]633;C=== MOSSE ===
+    [MOVE_BOUNCE] = _("BOUNCE"),
+    [MOVE_MUD_SHOT] = _("MUD SHOT"),
+    [MOVE_POISON_TAIL] = _("POISON TAIL"),
+    [MOVE_COVET] = _("COVET"),
+    [MOVE_VOLT_TACKLE] = _("VOLT TACKLE"),
+    [MOVE_MAGICAL_LEAF] = _("MAGICAL LEAF"),
+    [MOVE_WATER_SPORT] = _("WATER SPORT"),
+    [MOVE_CALM_MIND] = _("CALM MIND"),
+    [MOVE_LEAF_BLADE] = _("LEAF BLADE"),
+    [MOVE_DRAGON_DANCE] = _("DRAGON DANCE"),
+
+    [MOVE_ROCK_BLAST] = _("ROCK BLAST"),
+    [MOVE_SHOCK_WAVE] = _("SHOCK WAVE"),
+    [MOVE_WATER_PULSE] = _("WATER PULSE"),
+    [MOVE_DOOM_DESIRE] = _("DOOM DESIRE"),
+    [MOVE_PSYCHO_BOOST] = _("PSYCHO BOOST"),
+    [MOVE_HONE_CLAWS] = _("Unghiaguzze"),
+    [MOVE_VOLT_SWITCH] = _("Invertivolt"),
+    [MOVE_POWER_UP_PUNCH] = _("Crescipugno"),
+    [MOVE_DRAIN_PUNCH] = _("Assorbipugno"),
+    [MOVE_PLAY_ROUGH] = _("Carineria"),
+    [MOVE_PLASMA_FISTS] = _("Pugni Plasma"),
+    [MOVE_WILD_CHARGE] = _("Sprizzalampo"),
+    [MOVE_CLOSE_COMBAT] = _("Zuffa"),
+};
+    [MOVE_MUDDY_WATER - 1] = sMuddyWaterDescription,
+    [MOVE_BULLET_SEED - 1] = sBulletSeedDescription,
+    [MOVE_AERIAL_ACE - 1] = sAerialAceDescription,
+    [MOVE_ICICLE_SPEAR - 1] = sIcicleSpearDescription,
+    [MOVE_IRON_DEFENSE - 1] = sIronDefenseDescription,
+    [MOVE_BLOCK - 1] = sBlockDescription,
+    [MOVE_HOWL - 1] = sHowlDescription,
+    [MOVE_DRAGON_CLAW - 1] = sDragonClawDescription,
+    [MOVE_FRENZY_PLANT - 1] = sFrenzyPlantDescription,
+    [MOVE_BULK_UP - 1] = sBulkUpDescription,
+    [MOVE_BOUNCE - 1] = sBounceDescription,
+    [MOVE_MUD_SHOT - 1] = sMudShotDescription,
+    [MOVE_POISON_TAIL - 1] = sPoisonTailDescription,
+    [MOVE_COVET - 1] = sCovetDescription,
+    [MOVE_VOLT_TACKLE - 1] = sVoltTackleDescription,
+    [MOVE_MAGICAL_LEAF - 1] = sMagicalLeafDescription,
+    [MOVE_WATER_SPORT - 1] = sWaterSportDescription,
+    [MOVE_CALM_MIND - 1] = sCalmMindDescription,
+    [MOVE_LEAF_BLADE - 1] = sLeafBladeDescription,
+    [MOVE_DRAGON_DANCE - 1] = sDragonDanceDescription,
+
+    [MOVE_ROCK_BLAST - 1] = sRockBlastDescription,
+    [MOVE_SHOCK_WAVE - 1] = sShockWaveDescription,
+    [MOVE_WATER_PULSE - 1] = sWaterPulseDescription,
+    [MOVE_DOOM_DESIRE - 1] = sDoomDesireDescription,
+    [MOVE_PSYCHO_BOOST - 1] = sPsychoBoostDescription,
+    [MOVE_HONE_CLAWS - 1] = sHoneClawsDescription,
+    [MOVE_VOLT_SWITCH - 1] = sVoltSwitchDescription,
+    [MOVE_POWER_UP_PUNCH - 1] = sPowerUpPunchDescription,
+    [MOVE_DRAIN_PUNCH - 1] = sDrainPunchDescription,
+    [MOVE_PLAY_ROUGH - 1] = sPlayRoughDescription,
+    [MOVE_PLASMA_FISTS - 1] = sPlasmaFistsDescription,
+    [MOVE_WILD_CHARGE - 1] = sWildChargeDescription,
+    [MOVE_CLOSE_COMBAT - 1] = sCloseCombatDescription,
+};
+        .effect = EFFECT_RECOIL,
+        .power = 90,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 100,
+        .pp = 15,
+        .secondaryEffectChance = 100,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = 0,
+        .flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED | FLAG_MAKES_CONTACT,
+    },
+
+    [MOVE_CLOSE_COMBAT] =
+    {
+        .category = 2,
+        .effect = EFFECT_SUPERPOWER,
+        .power = 120,
+        .type = TYPE_FIGHTING,
+        .accuracy = 100,
+        .pp = 5,
+        .secondaryEffectChance = 100,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = 0,
+        .flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED | FLAG_MAKES_CONTACT,
+    },
+};
+=== ANIMAZIONI ===
+91:	.4byte Move_ABSORB
+149:	.4byte Move_SWIFT
+224:	.4byte Move_CHARM
+365:	.4byte Move_MAGICAL_LEAF
+539:Move_SWIFT:
+3230:Move_CHARM:
+5709:Move_ABSORB:
+9655:	jumpargeq 0, BATTLE_ENVIRONMENT_LONG_GRASS, Move_MAGICAL_LEAF
+9711:Move_MAGICAL_LEAF:
+10545:	goto Move_ABSORB
+=== EFFETTI ===
+7:#define EFFECT_ABSORB 3
+21:#define EFFECT_ALWAYS_HIT 17
+22:#define EFFECT_ATTACK_DOWN 18
+25:#define EFFECT_SPECIAL_ATTACK_DOWN 21  // unused
+62:#define EFFECT_ATTACK_DOWN_2 58
+65:#define EFFECT_SPECIAL_ATTACK_DOWN_2 61
+72:#define EFFECT_ATTACK_DOWN_HIT 68
+75:#define EFFECT_SPECIAL_ATTACK_DOWN_HIT 71
+107:#define EFFECT_QUICK_ATTACK 103
+=== ABILITA ===
+3128-
+3129-    if (attacker->ability == ABILITY_SUPERPLASMA && type == TYPE_ELECTRIC)
+3130-        gBattleMovePower = gBattleMovePower * 110 / 100;
+3131-
+3132:    if (attacker->ability == ABILITY_AURADRAGO && type == TYPE_DRAGON)
+3133-        gBattleMovePower = gBattleMovePower * 120 / 100;
+3134-
+3135-
+3136-    attack = attacker->attack;
+3137-    defense = defender->defense;
+3138-    spAttack = attacker->spAttack;
+--
+4566-        || species == SPECIES_GABITE_DRENASTIA
+4567-        || species == SPECIES_GARCHOMP_DRENASTIA)
+4568-        && (GetMonData(mon, MON_DATA_UNUSED_RIBBONS, NULL) & 1))
+4569-    {
+4570:        gLastUsedAbility = ABILITY_AURADRAGO;
+4571:        return ABILITY_AURADRAGO;
+4572-    }
+4573-
+4574-    return GetAbilityBySpecies(species, abilityNum);
+4575-}
+4576-
+4577-void CreateSecretBaseEnemyParty(struct SecretBase *secretBaseRecord)
+1365:static u8 ZapEffect(u16 i, u8 attacker)
+1417:                    ModulateDmgByType(ZapEffect(i, gBattlerAttacker));
+1421:                    ModulateDmgByType(ZapEffect(i, gBattlerAttacker));
+1487:                && ZapEffect(i, gBattlerAttacker) == TYPE_MUL_NO_EFFECT)
+1494:                ZapEffect(i, gBattlerAttacker) == TYPE_MUL_NO_EFFECT)
+1501:            if (TYPE_EFFECT_DEF_TYPE(i) == gBattleMons[gBattlerTarget].types[0] && ZapEffect(i, gBattlerAttacker) == 20)
+1505:             && ZapEffect(i, gBattlerAttacker) == TYPE_MUL_SUPER_EFFECTIVE)
+1509:            if (TYPE_EFFECT_DEF_TYPE(i) == gBattleMons[gBattlerTarget].types[0] && ZapEffect(i, gBattlerAttacker) == 5)
+1513:             && ZapEffect(i, gBattlerAttacker) == TYPE_MUL_NOT_EFFECTIVE)
+1603:                    ModulateDmgByType2(ZapEffect(i, attacker), move, &flags);
+1607:                    ModulateDmgByType2(ZapEffect(i, attacker), move, &flags);
+1652:                    ModulateDmgByType2(ZapEffect(i, gBattlerAttacker), move, &flags);
+1655:                    ModulateDmgByType2(ZapEffect(i, gBattlerAttacker), move, &flags);
+4611:                    if (ZapEffect(i, gBattlerAttacker) == TYPE_MUL_NO_EFFECT)
+4616:                    if (ZapEffect(i, gBattlerAttacker) == TYPE_MUL_NOT_EFFECTIVE)
+4620:                    if (ZapEffect(i, gBattlerAttacker) == TYPE_MUL_SUPER_EFFECTIVE)
+4629:                        && ZapEffect(i, gBattlerAttacker) == TYPE_MUL_NO_EFFECT)
+4636:                        && ZapEffect(i, gBattlerAttacker) == TYPE_MUL_NOT_EFFECTIVE)
+4642:                        && ZapEffect(i, gBattlerAttacker) == TYPE_MUL_SUPER_EFFECTIVE)
+8172:                && ZapEffect(i, gBattlerAttacker) <= TYPE_MUL_NOT_EFFECTIVE
+=== PALETTE ===
+JASC-PAL
+0100
+16
+0 0 0
+205 197 255
+172 148 246
+115 90 156
+106 148 246
+156 222 222
+213 255 238
+74 57 82
+255 90 139
+255 197 180
+148 98 98
+164 65 164
+222 131 189
+148 148 164
+131 123 115
+255 255 255

@@ -364,4 +364,10 @@ const u8 gMoveNames[MOVES_COUNT][MOVE_NAME_LENGTH + 1] =
     [MOVE_PLASMA_FISTS] = _("Pugni Plasma"),
     [MOVE_WILD_CHARGE] = _("Sprizzalampo"),
     [MOVE_CLOSE_COMBAT] = _("Zuffa"),
+    [MOVE_FAIRY_WIND] = _("Vento Fata"),
+    [MOVE_DISARMING_VOICE] = _("Voce Incant."),
+    [MOVE_DRAINING_KISS] = _("Assorbibacio"),
+    [MOVE_DAZZLING_GLEAM] = _("Magibrillio"),
+    [MOVE_MOONBLAST] = _("Forza Lunare"),
+    [MOVE_BABY_DOLL_EYES] = _("Occhioni"),
 };

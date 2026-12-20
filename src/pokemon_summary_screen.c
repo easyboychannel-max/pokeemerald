@@ -915,7 +915,7 @@ static const u8 sMoveTypeToOamPaletteNum[NUMBER_OF_MON_TYPES + CONTEST_CATEGORIE
     [TYPE_BUG] = 15,
     [TYPE_GHOST] = 14,
     [TYPE_STEEL] = 13,
-    [TYPE_MYSTERY] = 15,
+    [TYPE_FAIRY] = 14,
     [TYPE_FIRE] = 13,
     [TYPE_WATER] = 14,
     [TYPE_GRASS] = 15,

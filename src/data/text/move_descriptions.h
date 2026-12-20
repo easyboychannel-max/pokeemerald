@@ -1436,6 +1436,13 @@ static const u8 sWildChargeDescription[] = _("Causa un contraccolpo\npari a 1/4 
 
 static const u8 sCloseCombatDescription[] = _("Riduce la propria\nDifesa e Dif. Sp.");
 
+static const u8 sZapFAIRY_WINDDesc[] = _("Un vento fatato\ncolpisce il nemico.");
+static const u8 sZapDISARMING_VOICEDesc[] = _("Una voce fatata\nche non fallisce.");
+static const u8 sZapDRAINING_KISSDesc[] = _("Assorbe parte dei\nPS del nemico.");
+static const u8 sZapDAZZLING_GLEAMDesc[] = _("Una luce intensa\ncolpisce i nemici.");
+static const u8 sZapMOONBLASTDesc[] = _("Puo ridurre l'Att.\nSp. del nemico.");
+static const u8 sZapBABY_DOLL_EYESDesc[] = _("Riduce l'Attacco\ncon priorita.");
+
 const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
 {
     [MOVE_POUND - 1] = sPoundDescription,
@@ -1801,4 +1808,10 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_PLASMA_FISTS - 1] = sPlasmaFistsDescription,
     [MOVE_WILD_CHARGE - 1] = sWildChargeDescription,
     [MOVE_CLOSE_COMBAT - 1] = sCloseCombatDescription,
+    [MOVE_FAIRY_WIND - 1] = sZapFAIRY_WINDDesc,
+    [MOVE_DISARMING_VOICE - 1] = sZapDISARMING_VOICEDesc,
+    [MOVE_DRAINING_KISS - 1] = sZapDRAINING_KISSDesc,
+    [MOVE_DAZZLING_GLEAM - 1] = sZapDAZZLING_GLEAMDesc,
+    [MOVE_MOONBLAST - 1] = sZapMOONBLASTDesc,
+    [MOVE_BABY_DOLL_EYES - 1] = sZapBABY_DOLL_EYESDesc,
 };

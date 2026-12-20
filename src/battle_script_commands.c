@@ -1367,6 +1367,11 @@ static u8 ZapEffect(u16 i, u8 attacker)
     if (TYPE_EFFECT_ATK_TYPE(i) == TYPE_ELECTRIC && TYPE_EFFECT_DEF_TYPE(i) == TYPE_GROUND
         && gBattleMons[attacker].ability == ABILITY_SUPERPLASMA)
         return TYPE_MUL_SUPER_EFFECTIVE;
+    if (TYPE_EFFECT_ATK_TYPE(i) == TYPE_DRAGON
+        && TYPE_EFFECT_DEF_TYPE(i) == TYPE_FAIRY
+        && (gBattleMons[attacker].ability == ABILITY_AURADRAGO
+        || gBattleMons[attacker].ability == ABILITY_AURADRAGO_PLUS))
+        return TYPE_MUL_SUPER_EFFECTIVE;
     return TYPE_EFFECT_MULTIPLIER(i);
 }
 
